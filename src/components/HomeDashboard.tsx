@@ -7,18 +7,25 @@ import {
   ArrowUpRight,
   Award,
   Check,
+  ChevronRight,
+  Compass,
   Copy,
   FileText,
+  FolderCheck,
   FolderKanban,
+  GraduationCap,
   LayoutGrid,
   Mail,
-  Shield,
+  Map,
+  PenLine,
+  ShieldCheck,
+  SlidersHorizontal,
   Sparkles,
   Table2,
-  Terminal,
+  TrendingUp,
   X,
 } from "lucide-react";
-import { CAREER_GOALS, LEARNING_JOURNEY, PROFILE } from "@/data/profile";
+import { CAREER_GOALS, PROFILE } from "@/data/profile";
 import { PROJECTS, type ProjectCategory, type ProjectItem } from "@/data/projects";
 import { PORTFOLIO_SECTIONS } from "@/data/portfolio";
 import { NotionTag, SectionHeading, type TagTint } from "./NotionPrimitives";
@@ -42,7 +49,7 @@ const ACTIVE_FOCUS: { label: string; state: string; dot: string }[] = [
     dot: "bg-[var(--accent-blue)]",
   },
   {
-    label: "Wireshark & HTB Labs",
+    label: "Wireshark & HTB",
     state: "Practising",
     dot: "bg-[#cb912f]",
   },
@@ -51,6 +58,13 @@ const ACTIVE_FOCUS: { label: string; state: string; dot: string }[] = [
     state: "Active",
     dot: "bg-[#448361]",
   },
+];
+
+const CORE_STACK: { label: string; stack: string }[] = [
+  { label: "AI & ML", stack: "Python · TensorFlow · scikit-learn" },
+  { label: "Security", stack: "Wireshark · HTB · DFIR Basics" },
+  { label: "Data", stack: "SQL · Pandas · NumPy · BI" },
+  { label: "Dev", stack: "Next.js · TypeScript · Flutter" },
 ];
 
 const SNAPPY_SPRING = {
@@ -66,6 +80,36 @@ const MODAL_SPRING = {
   damping: 32,
   mass: 0.72,
 };
+
+const CARD_HOVER_SPRING = {
+  type: "spring" as const,
+  stiffness: 420,
+  damping: 26,
+  mass: 0.65,
+};
+
+function SectionIcon({ id, className = "h-3.5 w-3.5" }: { id: string; className?: string }) {
+  switch (id) {
+    case "background":
+      return <GraduationCap className={className} />;
+    case "careers":
+      return <Compass className={className} />;
+    case "selected-career":
+      return <ShieldCheck className={className} />;
+    case "future-prospects":
+      return <TrendingUp className={className} />;
+    case "skills-gaps":
+      return <SlidersHorizontal className={className} />;
+    case "development-plan":
+      return <Map className={className} />;
+    case "reflection":
+      return <PenLine className={className} />;
+    case "evidence":
+      return <FolderCheck className={className} />;
+    default:
+      return <FileText className={className} />;
+  }
+}
 
 function outcomeTint(status: "In Progress" | "Finalist" | "Completed"): TagTint {
   if (status === "Finalist") return "amber";
@@ -89,7 +133,6 @@ function categoryTint(cat: ProjectCategory): TagTint {
 export function HomeDashboard() {
   const [viewMode, setViewMode] = useState<ViewMode>("cards");
   const [filter, setFilter] = useState<FilterOption>("All");
-  const [showAll, setShowAll] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [openedFromCards, setOpenedFromCards] = useState(true);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -105,10 +148,9 @@ export function HomeDashboard() {
   }, []);
 
   const visibleProjects = useMemo(() => {
-    const base = showAll ? PROJECTS : PROJECTS.filter((p) => p.featured);
-    if (filter === "All") return base;
+    if (filter === "All") return PROJECTS;
     return PROJECTS.filter((p) => p.tags.includes(filter));
-  }, [filter, showAll]);
+  }, [filter]);
 
   const handleCopyEmail = async () => {
     if (!PROFILE.links.email) return;
@@ -123,19 +165,24 @@ export function HomeDashboard() {
 
   return (
     <main className="mx-auto w-full max-w-[1480px] px-5 pb-16 pt-8 sm:px-8 lg:px-12 lg:pt-10 xl:px-14">
-      {/* Main Title — focused career + </> */}
-      <h1 className="mb-8 font-mono text-[24px] font-bold leading-tight tracking-[-0.03em] text-[var(--ink)] sm:text-[32px]">
-        {PROFILE.pageTitle}
-      </h1>
+      {/* Main Title + Selected Career Heading */}
+      <div className="mb-8">
+        <h1 className="font-mono text-[30px] font-bold leading-tight tracking-[-0.03em] text-[var(--ink)] sm:text-[40px]">
+          {PROFILE.pageTitle}
+        </h1>
+        <p className="mt-1.5 font-mono text-[20px] font-semibold leading-snug tracking-[-0.02em] text-[var(--ink-muted)] sm:text-[30px]">
+          Aspiring {PROFILE.selectedCareer}
+        </p>
+      </div>
 
-      {/* Mobile-First Compact Intro */}
+      {/* Mobile-First Compact Intro (Portrait 4:3, Clean Outline + Subtle Shadow) */}
       <div className="mb-8 border-l-[3px] border-[var(--ink)] pl-3.5 lg:hidden">
         <div className="flex items-start gap-3.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={withBasePath(PROFILE.avatarPath)}
             alt={PROFILE.fullName}
-            className="h-[96px] w-[64px] shrink-0 rounded-[8px] border border-[var(--border)] object-cover object-center"
+            className="aspect-[3/4] w-[72px] shrink-0 rounded-[8px] border border-[var(--border-strong)] object-cover object-[50%_20%] shadow-[0_4px_14px_-2px_rgba(20,20,18,0.16)] dark:shadow-[0_6px_18px_-2px_rgba(0,0,0,0.55)]"
           />
           <div className="min-w-0 pt-0.5">
             <p className="truncate font-mono text-sm font-bold text-[var(--ink)]">
@@ -158,18 +205,24 @@ export function HomeDashboard() {
       </div>
 
       {/* Balanced 3-Column Notion Workspace */}
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[248px_minmax(0,1fr)_258px] xl:grid-cols-[265px_minmax(0,1fr)_275px] xl:gap-12">
+      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[252px_minmax(0,1fr)_258px] xl:grid-cols-[268px_minmax(0,1fr)_275px] xl:gap-12">
         {/* ================= LEFT COLUMN ================= */}
         <aside className="order-2 space-y-8 lg:order-1">
-          {/* Desktop Intro Quote Block with Full 2:3 Portrait (Coat Visible) */}
+          {/* Desktop Intro Block (Clean Outline + Subtle Shadow Portrait, No Frame) */}
           <div className="hidden border-l-[3px] border-[var(--ink)] pl-4 lg:block">
             <div className="flex items-start gap-3.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={withBasePath(PROFILE.avatarPath)}
-                alt={PROFILE.fullName}
-                className="h-[104px] w-[70px] shrink-0 rounded-[8px] border border-[var(--border)] object-cover object-center"
-              />
+              <Link
+                href="/portfolio/background"
+                className="shrink-0 transition-transform duration-200 hover:-translate-y-0.5"
+                title="View Academic Background & Profile"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={withBasePath(PROFILE.avatarPath)}
+                  alt={PROFILE.fullName}
+                  className="aspect-[3/4] w-[78px] rounded-[8px] border border-[var(--border-strong)] object-cover object-[50%_20%] shadow-[0_5px_16px_-2px_rgba(20,20,18,0.16)] dark:shadow-[0_6px_20px_-2px_rgba(0,0,0,0.58)]"
+                />
+              </Link>
               <div className="min-w-0 pt-0.5">
                 <p className="font-mono text-[13px] font-bold leading-snug text-[var(--ink)]">
                   Adam Haris
@@ -197,7 +250,7 @@ export function HomeDashboard() {
             </p>
           </div>
 
-          {/* Currently — sleek live status rows inside soft Spatial-rounded card */}
+          {/* Currently */}
           <section className="space-y-2.5">
             <SectionHeading>currently</SectionHeading>
             <ul className="spatial-float space-y-2 rounded-[10px] bg-[var(--bg-card)] p-3.5">
@@ -218,7 +271,7 @@ export function HomeDashboard() {
             </ul>
           </section>
 
-          {/* Explore — direct links to dedicated pages (A–H, no hub page) */}
+          {/* Explore — meaningful icons with subtle interactive nudge on hover */}
           <section className="space-y-2.5">
             <SectionHeading>explore</SectionHeading>
             <ul className="space-y-1">
@@ -226,25 +279,44 @@ export function HomeDashboard() {
                 <li key={sec.id}>
                   <Link
                     href={sec.slug}
-                    className="flex items-center gap-2 rounded-[7px] px-2 py-1 font-mono text-[13px] text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.99]"
+                    className="group flex items-center justify-between gap-2 rounded-[8px] px-2 py-1.5 font-mono text-[13px] text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.985]"
                   >
-                    <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--ink-faint)]" />
-                    <span className="notion-link truncate">
-                      {sec.shortTitle.toLowerCase()}
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <span className="shrink-0 text-[var(--ink-muted)] transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-[var(--accent-blue)]">
+                        <SectionIcon id={sec.id} />
+                      </span>
+                      <span className="notion-link truncate">
+                        {sec.shortTitle.toLowerCase()}
+                      </span>
                     </span>
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-[var(--ink-faint)] opacity-0 transition-all duration-200 ease-out group-hover:translate-x-0 group-hover:text-[var(--ink)] group-hover:opacity-100" />
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/awards"
+                  className="group flex items-center justify-between gap-2 rounded-[8px] px-2 py-1.5 font-mono text-[13px] text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.985]"
+                >
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <span className="shrink-0 text-[var(--ink-muted)] transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:-rotate-6 group-hover:scale-110 group-hover:text-[var(--accent-blue)]">
+                      <Award className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="notion-link truncate">awards &amp; certificates</span>
+                  </span>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0 -translate-x-1 text-[var(--ink-faint)] opacity-0 transition-all duration-200 ease-out group-hover:translate-x-0 group-hover:text-[var(--ink)] group-hover:opacity-100" />
+                </Link>
+              </li>
             </ul>
           </section>
         </aside>
 
-        {/* ================= CENTER COLUMN (Primary Focal Point — 2×3 Balanced Grid) ================= */}
+        {/* ================= CENTER COLUMN (Primary Focal Point) ================= */}
         <section className="order-1 min-w-0 lg:order-2">
           <div className="flex items-center gap-2.5">
             <FolderKanban className="h-5 w-5 text-[var(--ink)]" />
-            <h2 className="font-mono text-[20px] font-bold tracking-[-0.02em] text-[var(--ink)]">
-              featured projects
+            <h2 className="font-mono text-[22px] font-bold tracking-[-0.02em] text-[var(--ink)]">
+              featured projects &amp; showcase
             </h2>
           </div>
 
@@ -311,8 +383,8 @@ export function HomeDashboard() {
             </div>
           </div>
 
-          {/* Project Gallery — Spatial soft rounded cards + shared-element spring morph */}
-          <div className="mt-5">
+          {/* Fixed 6-Card Scrollable Showcase Area (displays clean 2×3 frame; scroll for more projects) */}
+          <div className="mt-4">
             <AnimatePresence mode="wait">
               {viewMode === "cards" ? (
                 <motion.div
@@ -321,40 +393,45 @@ export function HomeDashboard() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+                  className="relative"
                 >
-                  {visibleProjects.map((project) => (
-                    <motion.button
-                      key={project.id}
-                      layoutId={`project-card-${project.id}`}
-                      layout
-                      transition={MODAL_SPRING}
-                      type="button"
-                      onClick={() => {
-                        setOpenedFromCards(true);
-                        setActiveProject(project);
-                      }}
-                      className="spatial-card group flex flex-col overflow-hidden rounded-[12px] bg-[var(--bg-card)] p-2 text-left"
-                    >
-                      <ProjectVisual project={project} rounded />
-                      <div className="flex flex-1 flex-col justify-between gap-2.5 px-2 pb-2 pt-3">
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-mono text-[13px] font-semibold leading-snug text-[var(--ink)] transition-colors duration-150 group-hover:text-[var(--accent-blue)]">
-                            {project.shortTitle}
-                          </h3>
-                          <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-faint)] transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ink)]" />
-                        </div>
+                  <div className="max-h-[716px] overflow-y-auto px-1.5 py-2 pr-2">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {visibleProjects.map((project) => (
+                        <motion.button
+                          key={project.id}
+                          layoutId={`project-card-${project.id}`}
+                          whileHover={{ y: -4, transition: CARD_HOVER_SPRING }}
+                          whileTap={{ y: -1, scale: 0.986, transition: { duration: 0.08 } }}
+                          transition={MODAL_SPRING}
+                          type="button"
+                          onClick={() => {
+                            setOpenedFromCards(true);
+                            setActiveProject(project);
+                          }}
+                          className="spatial-motion-card group flex h-[218px] flex-col overflow-hidden rounded-[12px] bg-[var(--bg-card)] p-2 text-left"
+                        >
+                          <ProjectVisual project={project} rounded />
+                          <div className="flex flex-1 flex-col justify-between gap-2 px-2 pb-1.5 pt-2.5">
+                            <div className="flex items-start justify-between gap-2">
+                              <h3 className="line-clamp-2 font-mono text-[13px] font-semibold leading-snug text-[var(--ink)] transition-colors duration-150 group-hover:text-[var(--accent-blue)]">
+                                {project.shortTitle}
+                              </h3>
+                              <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--ink-faint)] transition-transform duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ink)]" />
+                            </div>
 
-                        {project.outcome && (
-                          <div>
-                            <NotionTag tint={outcomeTint(project.status)}>
-                              {project.outcome}
-                            </NotionTag>
+                            {project.outcome && (
+                              <div>
+                                <NotionTag tint={outcomeTint(project.status)}>
+                                  {project.outcome}
+                                </NotionTag>
+                              </div>
+                            )}
                           </div>
-                        )}
-                      </div>
-                    </motion.button>
-                  ))}
+                        </motion.button>
+                      ))}
+                    </div>
+                  </div>
                 </motion.div>
               ) : (
                 <motion.div
@@ -363,7 +440,7 @@ export function HomeDashboard() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="spatial-float overflow-x-auto rounded-[12px] bg-[var(--bg-card)]"
+                  className="spatial-float max-h-[716px] overflow-auto rounded-[12px] bg-[var(--bg-card)]"
                 >
                   <table className="w-full border-collapse text-left font-mono text-[13px]">
                     <thead>
@@ -404,17 +481,12 @@ export function HomeDashboard() {
               )}
             </AnimatePresence>
 
-            {filter === "All" && (
-              <div className="mt-4 flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setShowAll((v) => !v)}
-                  className="notion-link font-mono text-xs text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
-                >
-                  {showAll ? "show featured 6" : `show all ${PROJECTS.length} projects`}
-                </button>
-              </div>
-            )}
+            <div className="mt-2.5 flex items-center justify-between px-1.5 font-mono text-[11px] text-[var(--ink-faint)]">
+              <span>{visibleProjects.length} projects</span>
+              {visibleProjects.length > 6 && (
+                <span>scroll showcase to view more ↓</span>
+              )}
+            </div>
           </div>
         </section>
 
@@ -454,40 +526,29 @@ export function HomeDashboard() {
             </div>
           </section>
 
-          {/* Vision Board */}
+          {/* Let's Connect — Social accounts & contact only */}
           <section className="space-y-3">
-            <SectionHeading>vision board</SectionHeading>
+            <SectionHeading>let&apos;s connect</SectionHeading>
             <ul className="space-y-1.5 font-mono text-[13px]">
-              <li>
-                <Link
-                  href="/awards"
-                  className="flex items-center gap-2 rounded-[10px] px-2 py-1 text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.99]"
-                >
-                  <Award className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
-                  <span className="notion-link">Awards &amp; Honours</span>
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/portfolio/skills-gaps"
-                  className="flex items-center gap-2 rounded-[10px] px-2 py-1 text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.99]"
-                >
-                  <Table2 className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
-                  <span className="notion-link">Skills &amp; Tech Stack</span>
-                </Link>
-              </li>
               <li>
                 <a
                   href={PROFILE.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex items-center justify-between rounded-[10px] px-2 py-1 text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.99]"
+                  className="group flex items-center justify-between rounded-[8px] px-2 py-1.5 text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.99]"
                 >
-                  <span className="flex items-center gap-2">
-                    <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
+                  <span className="flex items-center gap-2.5">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                      className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] transition-colors group-hover:text-[var(--ink)]"
+                      aria-hidden="true"
+                    >
+                      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.27 5.68.42.36.79 1.07.79 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                    </svg>
                     <span className="notion-link">GitHub</span>
                   </span>
-                  <ArrowUpRight className="h-3 w-3 text-[var(--ink-faint)]" />
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-faint)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ink)]" />
                 </a>
               </li>
               {PROFILE.links.linkedin && (
@@ -496,25 +557,23 @@ export function HomeDashboard() {
                     href={PROFILE.links.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between rounded-[10px] px-2 py-1 text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.99]"
+                    className="group flex items-center justify-between rounded-[8px] px-2 py-1.5 text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.99]"
                   >
-                    <span className="flex items-center gap-2">
-                      <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
+                    <span className="flex items-center gap-2.5">
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)] transition-colors group-hover:text-[var(--accent-blue)]"
+                        aria-hidden="true"
+                      >
+                        <path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.95V21h-4V9Z" />
+                      </svg>
                       <span className="notion-link">LinkedIn</span>
                     </span>
-                    <ArrowUpRight className="h-3 w-3 text-[var(--ink-faint)]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[var(--ink-faint)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--ink)]" />
                   </a>
                 </li>
               )}
-              <li>
-                <Link
-                  href="/portfolio/evidence"
-                  className="flex items-center gap-2 rounded-[10px] px-2 py-1 text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.99]"
-                >
-                  <Shield className="h-3.5 w-3.5 shrink-0 text-[var(--ink-muted)]" />
-                  <span className="notion-link">Evidence &amp; Links</span>
-                </Link>
-              </li>
               {PROFILE.links.email && (
                 <li className="pt-1.5">
                   <button
@@ -543,25 +602,29 @@ export function HomeDashboard() {
             </ul>
           </section>
 
-          {/* Learning */}
-          <section className="space-y-2.5">
-            <SectionHeading>learning</SectionHeading>
-            <ul className="space-y-1">
-              {LEARNING_JOURNEY.slice(0, 3).map((item) => (
-                <li key={item.id}>
-                  <Link
-                    href="/portfolio/development-plan"
-                    className="flex items-center gap-2 rounded-[10px] px-2 py-1 font-mono text-[13px] text-[var(--ink-muted)] transition-all duration-150 hover:bg-[var(--bg-hover)] hover:text-[var(--ink)] active:scale-[0.99]"
-                  >
-                    {item.icon === "table" && <Table2 className="h-3.5 w-3.5 shrink-0" />}
-                    {item.icon === "shield" && <Shield className="h-3.5 w-3.5 shrink-0" />}
-                    {item.icon === "doc" && <FileText className="h-3.5 w-3.5 shrink-0" />}
-                    {item.icon === "terminal" && <Terminal className="h-3.5 w-3.5 shrink-0" />}
-                    <span className="notion-link truncate">{item.title}</span>
-                  </Link>
-                </li>
+          {/* Core Stack — compact floating summary filling bottom-right cleanly */}
+          <section className="space-y-3">
+            <SectionHeading>core stack</SectionHeading>
+            <div className="spatial-float space-y-2.5 rounded-[10px] bg-[var(--bg-card)] p-3.5 font-mono text-xs">
+              {CORE_STACK.map((row) => (
+                <div key={row.label} className="space-y-0.5">
+                  <p className="text-[11px] font-semibold text-[var(--ink)]">
+                    {row.label}
+                  </p>
+                  <p className="text-[11px] leading-snug text-[var(--ink-muted)]">
+                    {row.stack}
+                  </p>
+                </div>
               ))}
-            </ul>
+              <div className="border-t border-[var(--border)] pt-2">
+                <Link
+                  href="/portfolio/skills-gaps"
+                  className="notion-link inline-block text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                >
+                  skills &amp; gap analysis →
+                </Link>
+              </div>
+            </div>
           </section>
         </aside>
       </div>
@@ -576,7 +639,7 @@ export function HomeDashboard() {
         </div>
       </footer>
 
-      {/* Spatial-Style Floating Project Card Modal (shared-element spring expansion) */}
+      {/* Spatial-Style Floating Project Card Modal */}
       <AnimatePresence>
         {activeProject && (
           <motion.div
@@ -599,7 +662,7 @@ export function HomeDashboard() {
               exit={openedFromCards ? undefined : { opacity: 0, scale: 0.96, y: 8 }}
               transition={MODAL_SPRING}
               onClick={(e) => e.stopPropagation()}
-              className="spatial-modal max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-[14px] bg-[#fffdf7] p-2.5 dark:bg-[#222222]"
+              className="spatial-modal max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-[14px] bg-white p-2.5 dark:bg-[#222222]"
             >
               <ProjectVisual project={activeProject} rounded />
 
@@ -671,6 +734,17 @@ export function HomeDashboard() {
                   </Link>
 
                   <div className="flex items-center gap-2">
+                    {activeProject.demoUrl && (
+                      <a
+                        href={activeProject.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-[7px] bg-[var(--accent-blue)] px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-all duration-150 hover:bg-[var(--accent-blue-hover)] active:scale-[0.97]"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
                     {activeProject.repoUrl && (
                       <a
                         href={activeProject.repoUrl}

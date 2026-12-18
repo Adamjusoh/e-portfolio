@@ -32,8 +32,8 @@ export default async function ProjectDetailPage({
         <span>back to {PROFILE.pageTitle}</span>
       </Link>
 
-      <div className="mt-6 overflow-hidden rounded-lg border border-[var(--border)]">
-        <ProjectVisual project={project} />
+      <div className="spatial-float mt-6 overflow-hidden rounded-[12px] bg-[var(--bg-card)] p-2">
+        <ProjectVisual project={project} rounded />
       </div>
 
       <header className="mt-6 border-b border-[var(--border)] pb-5">
@@ -43,7 +43,7 @@ export default async function ProjectDetailPage({
           <NotionTag tint="blue">{project.status}</NotionTag>
         </div>
 
-        <h1 className="mt-3 font-mono text-xl font-bold tracking-tight text-[var(--ink)] sm:text-2xl">
+        <h1 className="mt-3 font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] text-[var(--ink)] sm:text-[34px]">
           {project.title}
         </h1>
         <p className="mt-1 font-mono text-xs text-[var(--ink-muted)]">{project.role}</p>
@@ -78,12 +78,23 @@ export default async function ProjectDetailPage({
         </section>
 
         <section className="flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-6">
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-[7px] bg-[var(--accent-blue)] px-3.5 py-2 font-mono text-xs font-medium text-white transition-all duration-150 hover:bg-[var(--accent-blue-hover)] active:scale-[0.97]"
+            >
+              <span>Live Demo</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
           {project.repoUrl && (
             <a
               href={project.repoUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded bg-[var(--ink)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--bg)] transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-[7px] bg-[var(--ink)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--bg)] transition-all duration-150 hover:opacity-90 active:scale-[0.97]"
             >
               <span>View on GitHub</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -91,7 +102,7 @@ export default async function ProjectDetailPage({
           )}
           <Link
             href="/portfolio/selected-career"
-            className="inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] px-3.5 py-2 font-mono text-xs text-[var(--ink)] transition-colors hover:bg-[var(--bg-hover)]"
+            className="spatial-card inline-flex items-center gap-1.5 rounded-[7px] bg-[var(--bg-card)] px-3.5 py-2 font-mono text-xs text-[var(--ink)]"
           >
             <span>See Security Relevance (Section C)</span>
           </Link>

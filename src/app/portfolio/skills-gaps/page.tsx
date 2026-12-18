@@ -89,10 +89,10 @@ export default function SkillsGapsPage() {
                 key={level}
                 type="button"
                 onClick={() => setGapFilter(level)}
-                className={`rounded px-2.5 py-1 transition-colors ${
+                className={`rounded-[7px] px-2.5 py-1 transition-all duration-150 active:scale-[0.96] ${
                   gapFilter === level
-                    ? "border border-[var(--border-strong)] bg-[var(--bg-subtle)] font-semibold text-[var(--ink)]"
-                    : "text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]"
+                    ? "spatial-float bg-[var(--bg-card)] font-semibold text-[var(--ink)]"
+                    : "text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
                 }`}
               >
                 {level} ({counts[level]})

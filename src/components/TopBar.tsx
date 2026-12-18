@@ -30,14 +30,22 @@ const TOP_TABS = [
   { label: "About", href: "/portfolio/background" },
   { label: "Careers", href: "/portfolio/careers" },
   { label: "DFIR", href: "/portfolio/selected-career" },
+  { label: "Future", href: "/portfolio/future-prospects" },
   { label: "Skills", href: "/portfolio/skills-gaps" },
   { label: "Plan", href: "/portfolio/development-plan" },
-  { label: "Awards", href: "/awards" },
+  { label: "Reflect", href: "/portfolio/reflection" },
   { label: "Evidence", href: "/portfolio/evidence" },
+  { label: "Awards", href: "/awards" },
 ];
 
+function normalizePath(p: string): string {
+  if (!p || p === "/") return "/";
+  return p.endsWith("/") ? p.slice(0, -1) : p;
+}
+
 export function TopBar() {
-  const pathname = usePathname();
+  const rawPathname = usePathname();
+  const pathname = normalizePath(rawPathname);
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -111,7 +119,8 @@ export function TopBar() {
               href="/"
               className="truncate rounded px-1.5 py-1 font-medium text-[var(--ink)] transition-colors hover:bg-[var(--bg-hover)]"
             >
-              {"dfir </>"}
+              <span className="sm:hidden">{"adam </>"}</span>
+              <span className="hidden sm:inline">{"adam's portfolio </>"}</span>
             </Link>
 
             {currentSection && (
@@ -153,17 +162,18 @@ export function TopBar() {
           <div className="flex items-center gap-1.5 sm:gap-2">
             <nav
               aria-label="Primary pages"
-              className="hidden items-center gap-0.5 font-mono text-xs md:flex"
+              className="hidden items-center gap-0.5 font-mono text-xs lg:flex"
             >
               {TOP_TABS.map((tab) => {
-                const active = pathname === tab.href;
+                const active = pathname === normalizePath(tab.href);
                 return (
                   <Link
                     key={tab.href}
                     href={tab.href}
+                    aria-current={active ? "page" : undefined}
                     className={`relative rounded-[7px] px-2.5 py-1 transition-all duration-150 active:scale-[0.97] ${
                       active
-                        ? "font-semibold text-[var(--ink)]"
+                        ? "font-semibold text-[var(--accent-blue)]"
                         : "text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
                     }`}
                   >
@@ -171,7 +181,7 @@ export function TopBar() {
                       <motion.span
                         layoutId="topBarTabPill"
                         transition={{ type: "spring", stiffness: 520, damping: 36, mass: 0.7 }}
-                        className="absolute inset-0 rounded-[7px] bg-[var(--bg-hover)]"
+                        className="absolute inset-0 rounded-[7px] bg-[var(--accent-blue)]/14"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -180,7 +190,7 @@ export function TopBar() {
               })}
             </nav>
 
-            <span className="hidden h-4 w-px bg-[var(--border)] md:block" />
+            <span className="hidden h-4 w-px bg-[var(--border)] lg:block" />
 
             <button
               type="button"
@@ -233,7 +243,7 @@ export function TopBar() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
-              className="flex h-7 w-7 items-center justify-center rounded-[7px] border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.94] md:hidden"
+              className="flex h-7 w-7 items-center justify-center rounded-[7px] border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--ink)] transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.94] lg:hidden"
             >
               {mobileMenuOpen ? (
                 <X className="h-3.5 w-3.5" />
@@ -253,15 +263,16 @@ export function TopBar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ type: "spring", stiffness: 500, damping: 35, mass: 0.7 }}
-              className="spatial-modal absolute left-3 right-3 top-[54px] z-50 rounded-[12px] border border-[var(--border)] bg-[#fffdf7] p-2 font-mono text-xs dark:bg-[#222222] md:hidden"
+              className="spatial-modal absolute left-3 right-3 top-[54px] z-50 rounded-[12px] border border-[var(--border)] bg-white p-2 font-mono text-xs dark:bg-[#222222] lg:hidden"
             >
               <div className="grid grid-cols-2 gap-1">
                 <Link
                   href="/"
+                  aria-current={pathname === "/" ? "page" : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-2 rounded-[7px] px-3 py-2 transition-colors ${
                     pathname === "/"
-                      ? "bg-[var(--bg-hover)] font-semibold text-[var(--ink)]"
+                      ? "bg-[var(--accent-blue)]/14 font-semibold text-[var(--accent-blue)]"
                       : "text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]"
                   }`}
                 >
@@ -269,15 +280,16 @@ export function TopBar() {
                   <span>Home</span>
                 </Link>
                 {TOP_TABS.map((tab) => {
-                  const active = pathname === tab.href;
+                  const active = pathname === normalizePath(tab.href);
                   return (
                     <Link
                       key={tab.href}
                       href={tab.href}
+                      aria-current={active ? "page" : undefined}
                       onClick={() => setMobileMenuOpen(false)}
                       className={`rounded-[7px] px-3 py-2 transition-colors ${
                         active
-                          ? "bg-[var(--bg-hover)] font-semibold text-[var(--ink)]"
+                          ? "bg-[var(--accent-blue)]/14 font-semibold text-[var(--accent-blue)]"
                           : "text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]"
                       }`}
                     >
@@ -308,7 +320,7 @@ export function TopBar() {
               exit={{ opacity: 0, scale: 0.96, y: -6 }}
               transition={{ type: "spring", stiffness: 520, damping: 34, mass: 0.7 }}
               onClick={(e) => e.stopPropagation()}
-              className="spatial-modal w-full max-w-lg overflow-hidden rounded-[14px] bg-[#fffdf7] dark:bg-[#222222]"
+              className="spatial-modal w-full max-w-lg overflow-hidden rounded-[14px] bg-white dark:bg-[#222222]"
             >
               <div className="flex items-center gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
                 <Search className="h-4 w-4 text-[var(--ink-faint)]" />
@@ -391,7 +403,7 @@ export function TopBar() {
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ type: "spring", stiffness: 480, damping: 33, mass: 0.72 }}
               onClick={(e) => e.stopPropagation()}
-              className="spatial-modal max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[14px] bg-[#fffdf7] p-6 dark:bg-[#222222]"
+              className="spatial-modal max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[14px] bg-white p-6 dark:bg-[#222222]"
             >
               <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
                 <div>

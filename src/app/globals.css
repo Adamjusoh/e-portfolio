@@ -3,51 +3,56 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f6ebce;
-  --bg-card: #fffdf7;
-  --bg-visual: #f8f1dc;
-  --bg-subtle: #eee1bc;
-  --bg-hover: #e6d5a7;
-  --bg-elevated: #fffdf7;
-  --border: #dfd0a6;
-  --border-strong: #c8b37e;
-  --ink: #2e2a22;
-  --ink-muted: #5f5543;
-  --ink-faint: #84775f;
+  --bg: #efefe9;
+  --bg-card: #ffffff;
+  --bg-visual: #f5f5f2;
+  --bg-subtle: #e7e7e1;
+  --bg-hover: #dfdfd8;
+  --bg-elevated: #ffffff;
+  --border: #dcdcd5;
+  --border-strong: #c8c8bf;
+  --ink: #37352f;
+  --ink-muted: #68665f;
+  --ink-faint: #918f88;
   --accent-blue: #2383e2;
   --accent-blue-hover: #1b6ec2;
-  --accent-red: #d94c4c;
+  --accent-red: #eb5757;
 
-  /* Notion database tag tints tuned for warm #F6EBCE / #FFFDF7 surfaces */
-  --tag-blue-bg: #e1eff7;
-  --tag-blue-fg: #18516e;
-  --tag-purple-bg: #efe7f7;
-  --tag-purple-fg: #53367a;
-  --tag-green-bg: #e4efe3;
-  --tag-green-fg: #26522e;
-  --tag-amber-bg: #f7e6bd;
-  --tag-amber-fg: #704e0c;
-  --tag-rose-bg: #f9e2e2;
-  --tag-rose-fg: #852c2c;
-  --tag-gray-bg: #efe4c6;
-  --tag-gray-fg: #544b3b;
+  /* Clean Notion database tag tints */
+  --tag-blue-bg: #e7f3f8;
+  --tag-blue-fg: #1d5b79;
+  --tag-purple-bg: #f4eefa;
+  --tag-purple-fg: #5b3e85;
+  --tag-green-bg: #edf3ec;
+  --tag-green-fg: #2d5a35;
+  --tag-amber-bg: #fbf3db;
+  --tag-amber-fg: #7d5a12;
+  --tag-rose-bg: #fdebeb;
+  --tag-rose-fg: #8b3232;
+  --tag-gray-bg: #efefeb;
+  --tag-gray-fg: #57554f;
 
-  /* Spatial-inspired floating button drop shadows (warm-tinted for #F6EBCE) */
-  --shadow-float: 0 4px 12px -2px rgba(68, 52, 20, 0.11),
-    0 2px 4px -1px rgba(68, 52, 20, 0.07),
-    0 0 0 1px rgba(120, 96, 48, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --shadow-card: 0 6px 18px -3px rgba(68, 52, 20, 0.14),
-    0 2px 6px -1px rgba(68, 52, 20, 0.08),
-    0 0 0 1px rgba(120, 96, 48, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --shadow-card-hover: 0 16px 32px -6px rgba(68, 52, 20, 0.2),
-    0 5px 12px -2px rgba(68, 52, 20, 0.11),
-    0 0 0 1px rgba(120, 96, 48, 0.24),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-  --shadow-modal: 0 28px 64px -14px rgba(46, 35, 14, 0.26),
-    0 6px 20px -6px rgba(46, 35, 14, 0.12),
-    0 0 0 1px rgba(120, 96, 48, 0.2);
+  /* Physical Spatial-style floating button shadows (pure #FFFFFF over grainy #EFEFE9) */
+  --shadow-float: 0 1px 2px rgba(20, 20, 18, 0.08),
+    0 5px 14px -3px rgba(20, 20, 18, 0.11),
+    0 0 0 1px rgba(20, 20, 18, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(20, 20, 18, 0.04);
+  --shadow-card: 0 1px 2px rgba(20, 20, 18, 0.09),
+    0 6px 16px -3px rgba(20, 20, 18, 0.13),
+    0 14px 28px -10px rgba(20, 20, 18, 0.1),
+    0 0 0 1px rgba(20, 20, 18, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 0 rgba(20, 20, 18, 0.05);
+  --shadow-card-hover: 0 2px 4px rgba(20, 20, 18, 0.1),
+    0 12px 26px -4px rgba(20, 20, 18, 0.17),
+    0 22px 40px -12px rgba(20, 20, 18, 0.14),
+    0 0 0 1px rgba(20, 20, 18, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1.5px 0 rgba(20, 20, 18, 0.06);
+  --shadow-modal: 0 28px 64px -14px rgba(15, 15, 15, 0.24),
+    0 6px 20px -6px rgba(15, 15, 15, 0.11),
+    0 0 0 1px rgba(20, 20, 18, 0.1);
 }
 
 .dark {
@@ -95,9 +100,11 @@
 
 .spatial-float {
   box-shadow: var(--shadow-float);
+  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
 }
 
-/* Spatial-inspired floating tactile card */
+/* Spatial-inspired floating tactile card (pure CSS lift for regular links/cards) */
 .spatial-card {
   box-shadow: var(--shadow-card);
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -115,6 +122,17 @@
   transition-duration: 90ms;
 }
 
+/* Framer Motion cards: Framer owns transform (whileHover/whileTap), CSS owns shadow */
+.spatial-motion-card {
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease;
+}
+
+.spatial-motion-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
 .spatial-modal {
   box-shadow: var(--shadow-modal);
 }
@@ -129,11 +147,26 @@ html {
 }
 
 body {
+  position: relative;
   background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
   caret-color: var(--accent-blue);
   transition: background-color 180ms ease, color 180ms ease;
+}
+
+/* Subtle fine paper grain texture in light mode only */
+html:not(.dark) body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
 }
 
 *:focus-visible {

@@ -29,17 +29,17 @@ export default function CareersPage() {
                 key={career.id}
                 type="button"
                 onClick={() => setSelectedId(career.id)}
-                className={`relative rounded-md px-3.5 py-2 text-left font-mono text-xs transition-colors ${
+                className={`relative rounded-[8px] px-3.5 py-2 text-left font-mono text-xs transition-all duration-150 active:scale-[0.97] ${
                   isSelected
                     ? "font-bold text-[var(--ink)]"
-                    : "text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]"
+                    : "text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
                 }`}
               >
                 {isSelected && (
                   <motion.span
                     layoutId="careerTabPill"
-                    transition={{ type: "spring", stiffness: 500, damping: 34 }}
-                    className="absolute inset-0 rounded-md border border-[var(--border-strong)] bg-[var(--bg-subtle)]"
+                    transition={{ type: "spring", stiffness: 520, damping: 35, mass: 0.68 }}
+                    className="spatial-float absolute inset-0 rounded-[8px] bg-[var(--bg-card)]"
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">

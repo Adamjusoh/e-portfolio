@@ -47,7 +47,7 @@ export function NotionCallout({
 }) {
   return (
     <div
-      className={`flex gap-3 rounded-[10px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4 ${className}`}
+      className={`spatial-float flex gap-3 rounded-[10px] bg-[var(--bg-card)] p-4 ${className}`}
     >
       <div className="mt-0.5 shrink-0 text-base leading-none">{icon}</div>
       <div className="min-w-0 flex-1 space-y-1">
@@ -119,7 +119,7 @@ export function SectionHeading({
 }) {
   return (
     <h2
-      className={`font-mono text-[18px] font-bold leading-snug tracking-[-0.02em] text-[var(--ink)] ${className}`}
+      className={`font-mono text-[20px] font-bold leading-snug tracking-[-0.02em] text-[var(--ink)] ${className}`}
     >
       {children}
     </h2>

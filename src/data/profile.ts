@@ -19,6 +19,18 @@ export interface AwardItem {
   issuer: string;
   year: string;
   highlight?: string;
+  imagePath?: string;
+  category: "Academic" | "Competition" | "Cybersecurity";
+}
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  category: "Cybersecurity & Cloud" | "AI & Data" | "Development & Hackathons";
+  hours?: string;
+  imagePath: string;
 }
 
 export interface SkillGroup {
@@ -30,7 +42,7 @@ export interface SkillGroup {
 export const PROFILE = {
   fullName: "Muhammad Adam Haris bin Jusoh",
   shortName: "adam haris",
-  pageTitle: "digital forensics & incident response </>",
+  pageTitle: "adam's portfolio </>",
   tagline: "CS student · Data Analytics, AI/ML & DFIR",
   degree: "Bachelor of Computer Science (Software Development) with Honours",
   degreeShort: "Bachelor of Computer Science (Software Development)",
@@ -117,32 +129,58 @@ export const LEARNING_JOURNEY: LearningItem[] = [
 
 export const AWARDS: AwardItem[] = [
   {
-    id: "deans-list",
-    title: "Dean's List Award",
-    issuer: "Universiti Sultan Zainal Abidin (UniSZA)",
-    year: "2025–2026",
-    highlight: "CGPA 3.89",
-  },
-  {
     id: "terbaik-program",
     title: "Anugerah Terbaik Program",
-    issuer: "Majlis Anugerah Cemerlang, UniSZA",
-    year: "2026",
+    issuer: "Majlis Anugerah Cemerlang, UniSZA FIK (Sem II 2025/2026)",
+    year: "Dec 2026",
     highlight: "Top Programme",
+    imagePath: "/evidence/anugerah-terbaik-stage.jpg",
+    category: "Academic",
+  },
+  {
+    id: "deans-list",
+    title: "Dean's List Award (Sem I & Sem II)",
+    issuer: "Universiti Sultan Zainal Abidin (UniSZA) · CGPA 3.89",
+    year: "2025–2026",
+    highlight: "CGPA 3.89",
+    imagePath: "/evidence/deans-list-sem2.jpg",
+    category: "Academic",
   },
   {
     id: "sedic",
     title: "Project Overwatch — SEDIC 2026",
-    issuer: "Team Witwicky · RF Threat Track",
-    year: "2026",
+    issuer: "Team Witwicky · UPNM, IEEE & STRIDE",
+    year: "Oct 2026",
     highlight: "Top 10 / Grand Finalist",
+    imagePath: "/evidence/sedic-2026-cert.jpg",
+    category: "Competition",
   },
   {
     id: "telcopulse",
-    title: "TelcoPulse AI — AI Talent Bootcamp",
-    issuer: "Represented UniSZA",
+    title: "TelcoPulse AI — AI Talent Bootcamp 2026",
+    issuer: "Represented UniSZA · TalentCorp & CelcomDigi",
     year: "2026",
     highlight: "Top 7 Finalist",
+    imagePath: "/projects/telcopulse-bootcamp.jpg",
+    category: "Competition",
+  },
+  {
+    id: "smartthink",
+    title: "SmartThink Olympiad 2026 — Team Triple T",
+    issuer: "Universiti Sultan Zainal Abidin (Kampus Besut)",
+    year: "Jun 2026",
+    highlight: "1st Runner-Up",
+    imagePath: "/evidence/smartthink-olympiad.jpg",
+    category: "Competition",
+  },
+  {
+    id: "robopro-maze",
+    title: "RoboPro Maze Masters Challenge 2026",
+    issuer: "UniSZA FIK Final Year Project Showcase 2026",
+    year: "2026",
+    highlight: "1st Runner-Up",
+    imagePath: "/evidence/robopro-maze.jpg",
+    category: "Competition",
   },
   {
     id: "floodsense",
@@ -150,6 +188,143 @@ export const AWARDS: AwardItem[] = [
     issuer: "Team Witwicky · Satellite AI",
     year: "2026",
     highlight: "Round 2 Finalist",
+    category: "Competition",
+  },
+  {
+    id: "ctf-3108",
+    title: "3108 CTF — Warisan Takhta",
+    issuer: "Bahtera Siber · ASK Pentest · MCCO",
+    year: "2026",
+    highlight: "CTF Participant",
+    imagePath: "/evidence/ctf-3108-bahtera.jpg",
+    category: "Cybersecurity",
+  },
+];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: "cybersafe",
+    title: "CyberSAFE Untuk Rakyat",
+    issuer: "Ministry of Digital Malaysia",
+    date: "Sep 2026",
+    hours: "40 hrs",
+    category: "Cybersecurity & Cloud",
+    imagePath: "/evidence/cybersafe-rakyat.jpg",
+  },
+  {
+    id: "cloud-rakyat",
+    title: "Cloud Untuk Rakyat",
+    issuer: "Ministry of Digital Malaysia",
+    date: "Sep 2026",
+    hours: "40 hrs",
+    category: "Cybersecurity & Cloud",
+    imagePath: "/evidence/cloud-rakyat.jpg",
+  },
+  {
+    id: "ctf-bahtera",
+    title: "3108 CTF — Warisan Takhta",
+    issuer: "Bahtera Siber · ASK Pentest · MCCO",
+    date: "2026",
+    category: "Cybersecurity & Cloud",
+    imagePath: "/evidence/ctf-3108-bahtera.jpg",
+  },
+  {
+    id: "cyberwise",
+    title: "CyberWise: Navigating AI & Digital Security",
+    issuer: "Kementerian Belia dan Sukan (JBSN) · MYXAA",
+    date: "Aug 2026",
+    category: "Cybersecurity & Cloud",
+    imagePath: "/evidence/cyberwise-ai-security.jpg",
+  },
+  {
+    id: "agentic-cyber-hack",
+    title: "Agentic AI Cybersecurity Hackathon 2026 (Team QUANTHOR)",
+    issuer: "UTAR · GDEX · ANON Security",
+    date: "2026",
+    category: "Cybersecurity & Cloud",
+    imagePath: "/evidence/agentic-ai-hackathon.jpg",
+  },
+  {
+    id: "ai-safety",
+    title: "AI Safety",
+    issuer: "Ministry of Digital Malaysia",
+    date: "Sep 2026",
+    hours: "40 hrs",
+    category: "AI & Data",
+    imagePath: "/evidence/ai-safety.jpg",
+  },
+  {
+    id: "google-ai",
+    title: "Google AI Essentials Specialization (5 Courses)",
+    issuer: "Google · Coursera",
+    date: "Feb 2026",
+    category: "AI & Data",
+    imagePath: "/evidence/google-ai-essentials.jpg",
+  },
+  {
+    id: "google-prompting",
+    title: "Google Prompting Essentials Specialization (4 Courses)",
+    issuer: "Google · Coursera",
+    date: "Feb 2026",
+    category: "AI & Data",
+    imagePath: "/evidence/google-prompting.jpg",
+  },
+  {
+    id: "ntw-ds",
+    title: "Become a Data Scientist (National Training Week)",
+    issuer: "HRD Corp · KSwamy Global Academy",
+    date: "Sep 2026",
+    category: "AI & Data",
+    imagePath: "/evidence/ntw-data-scientist.jpg",
+  },
+  {
+    id: "agentic-ai-mod",
+    title: "Agentic AI For All",
+    issuer: "Ministry of Digital Malaysia",
+    date: "Sep 2026",
+    hours: "40 hrs",
+    category: "AI & Data",
+    imagePath: "/evidence/agentic-ai-mod.jpg",
+  },
+  {
+    id: "codeverse-py",
+    title: "AI-Powered Python: Build Smarter Apps with AI & APIs",
+    issuer: "UTHM · Rynet Malaysia (CodeVerse)",
+    date: "Sep 2026",
+    category: "Development & Hackathons",
+    imagePath: "/evidence/codeverse-python-ai.jpg",
+  },
+  {
+    id: "codeverse-git",
+    title: "Git 101: Hands-On Git & GitHub Workshop",
+    issuer: "UTHM Information Technology Club (CodeVerse)",
+    date: "Sep 2026",
+    category: "Development & Hackathons",
+    imagePath: "/evidence/codeverse-git.jpg",
+  },
+  {
+    id: "godam-lah",
+    title: "nexG GODAM Lah! 2.0 Smart AI Hackathon",
+    issuer: "Kolaxus · Cyberview · UPNM · Cradle",
+    date: "Jan 2026",
+    category: "Development & Hackathons",
+    imagePath: "/evidence/godam-lah-hackathon.jpg",
+  },
+  {
+    id: "rakyat-digital",
+    title: "Understanding Digital Transformation",
+    issuer: "MyDIGITAL Corporation · Coursera",
+    date: "Sep 2026",
+    category: "Development & Hackathons",
+    imagePath: "/evidence/rakyat-digital.jpg",
+  },
+  {
+    id: "startup-emp",
+    title: "Digital Start-Up Empowerment Program",
+    issuer: "UniSZA FIK · UniSZA Digital Hub · PaKaT",
+    date: "Apr 2026",
+    category: "Development & Hackathons",
+    imagePath: "/evidence/startup-empowerment.jpg",
   },
 ];
 

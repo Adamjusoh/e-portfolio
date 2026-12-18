@@ -17,7 +17,7 @@ const ibmPlexSans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "digital forensics & incident response </> — Muhammad Adam Haris",
+  title: "adam's portfolio </> — Muhammad Adam Haris",
   description:
     "Individual e-Portfolio of Muhammad Adam Haris bin Jusoh (UniSZA) exploring Digital Forensics & Incident Response (DFIR), Data Analytics, AI/ML, and Network Security.",
 };
