@@ -253,7 +253,7 @@ export function TopBar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ type: "spring", stiffness: 500, damping: 35, mass: 0.7 }}
-              className="spatial-modal absolute left-3 right-3 top-[54px] z-50 rounded-[12px] border border-[var(--border)] bg-white p-2 font-mono text-xs dark:bg-[#222222] md:hidden"
+              className="spatial-modal absolute left-3 right-3 top-[54px] z-50 rounded-[12px] border border-[var(--border)] bg-[#fffdf7] p-2 font-mono text-xs dark:bg-[#222222] md:hidden"
             >
               <div className="grid grid-cols-2 gap-1">
                 <Link
@@ -308,7 +308,7 @@ export function TopBar() {
               exit={{ opacity: 0, scale: 0.96, y: -6 }}
               transition={{ type: "spring", stiffness: 520, damping: 34, mass: 0.7 }}
               onClick={(e) => e.stopPropagation()}
-              className="spatial-modal w-full max-w-lg overflow-hidden rounded-[14px] bg-white dark:bg-[#222222]"
+              className="spatial-modal w-full max-w-lg overflow-hidden rounded-[14px] bg-[#fffdf7] dark:bg-[#222222]"
             >
               <div className="flex items-center gap-2 border-b border-[var(--border)] px-3.5 py-2.5">
                 <Search className="h-4 w-4 text-[var(--ink-faint)]" />
@@ -391,7 +391,7 @@ export function TopBar() {
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ type: "spring", stiffness: 480, damping: 33, mass: 0.72 }}
               onClick={(e) => e.stopPropagation()}
-              className="spatial-modal max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[14px] bg-white p-6 dark:bg-[#222222]"
+              className="spatial-modal max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[14px] bg-[#fffdf7] p-6 dark:bg-[#222222]"
             >
               <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
                 <div>

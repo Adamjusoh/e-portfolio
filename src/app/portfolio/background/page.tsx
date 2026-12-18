@@ -83,7 +83,7 @@ export default function BackgroundPage() {
           <SectionHeading>academic background &amp; achievements</SectionHeading>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 font-mono text-xs space-y-2">
+          <div className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4 font-mono text-xs space-y-2">
             <div className="flex justify-between border-b border-[var(--border)] pb-1.5">
               <span className="text-[var(--ink-muted)]">University</span>
               <span className="text-right font-semibold text-[var(--ink)]">UniSZA (Kampus Besut)</span>
@@ -139,7 +139,7 @@ export default function BackgroundPage() {
           {INTEREST_AREAS.map((area) => (
             <div
               key={area.title}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4"
+              className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4"
             >
               <h3 className="font-mono text-xs font-bold text-[var(--ink)]">{area.title}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
@@ -157,7 +157,7 @@ export default function BackgroundPage() {
             <Cpu className="h-4 w-4 text-[var(--accent-blue)]" />
             <SectionHeading>existing technical skills</SectionHeading>
           </div>
-          <div className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--bg)]">
+          <div className="divide-y divide-[var(--border)] spatial-float rounded-[10px] bg-[var(--bg-card)]">
             {SKILL_GROUPS.map((g) => (
               <div key={g.category} className="px-3.5 py-2.5">
                 <p className="font-mono text-[11px] font-semibold text-[var(--ink-muted)]">

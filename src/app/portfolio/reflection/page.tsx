@@ -15,7 +15,7 @@ export default function ReflectionPage() {
         {REFLECTION_ITEMS.map((item) => (
           <section
             key={item.question}
-            className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5"
+            className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-5"
           >
             <h2 className="font-mono text-sm font-bold text-[var(--ink)]">
               {item.question}

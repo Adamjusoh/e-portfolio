@@ -23,7 +23,7 @@ export default function FutureProspectsPage() {
         {FUTURE_TRENDS.map((trend) => (
           <section
             key={trend.id}
-            className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-6"
+            className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-5 sm:p-6"
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-xs font-bold text-[var(--accent-blue)]">

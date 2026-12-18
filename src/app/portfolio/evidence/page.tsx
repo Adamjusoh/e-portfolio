@@ -81,7 +81,7 @@ export default function EvidencePage() {
           {filtered.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4"
+              className="flex flex-col justify-between spatial-float rounded-[10px] bg-[var(--bg-card)] p-4"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -141,7 +141,7 @@ export default function EvidencePage() {
             href={PROFILE.links.github}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-3 hover:border-[var(--accent-blue)]"
+            className="flex items-center justify-between spatial-float rounded-[10px] bg-[var(--bg-card)] px-4 py-3 hover:border-[var(--accent-blue)]"
           >
             <div>
               <p className="font-bold text-[var(--ink)]">GitHub</p>
@@ -153,7 +153,7 @@ export default function EvidencePage() {
             href={PROFILE.links.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-3 hover:border-[var(--accent-blue)]"
+            className="flex items-center justify-between spatial-float rounded-[10px] bg-[var(--bg-card)] px-4 py-3 hover:border-[var(--accent-blue)]"
           >
             <div className="min-w-0">
               <p className="font-bold text-[var(--ink)]">LinkedIn</p>
@@ -167,7 +167,7 @@ export default function EvidencePage() {
             type="button"
             onClick={copyEmail}
             title="Click to copy email address"
-            className="flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--bg)] px-4 py-3 text-left hover:border-[var(--accent-blue)]"
+            className="flex items-center justify-between spatial-float rounded-[10px] bg-[var(--bg-card)] px-4 py-3 text-left hover:border-[var(--accent-blue)]"
           >
             <div className="min-w-0">
               <p className="font-bold text-[var(--ink)]">University Email</p>
@@ -192,7 +192,7 @@ export default function EvidencePage() {
           <BookMarked className="h-4 w-4 text-[var(--accent-blue)]" />
           <SectionHeading>references</SectionHeading>
         </div>
-        <ol className="space-y-2 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
+        <ol className="space-y-2 spatial-float rounded-[10px] bg-[var(--bg-card)] p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
           {REFERENCES.map((ref) => (
             <li key={ref.id} className="flex items-start gap-2.5">
               <span className="font-mono font-semibold text-[var(--ink-faint)]">

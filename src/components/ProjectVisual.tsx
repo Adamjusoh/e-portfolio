@@ -12,12 +12,12 @@ export function ProjectVisual({
   rounded?: boolean;
 }) {
   const frameClass = rounded
-    ? "relative h-32 w-full overflow-hidden rounded-[8px] bg-[var(--bg-subtle)]"
-    : "relative h-32 w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]";
+    ? "relative h-32 w-full overflow-hidden rounded-[8px] bg-[var(--bg-visual)]"
+    : "relative h-32 w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-visual)]";
 
   const svgFrameClass = rounded
-    ? "relative flex h-32 w-full items-center justify-center overflow-hidden rounded-[8px] bg-[var(--bg-subtle)] px-4"
-    : "relative flex h-32 w-full items-center justify-center overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)] px-4";
+    ? "relative flex h-32 w-full items-center justify-center overflow-hidden rounded-[8px] bg-[var(--bg-visual)] px-4"
+    : "relative flex h-32 w-full items-center justify-center overflow-hidden border-b border-[var(--border)] bg-[var(--bg-visual)] px-4";
 
   if (project.imagePath) {
     return (

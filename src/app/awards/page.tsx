@@ -9,7 +9,7 @@ export default function AwardsPage() {
       title="Awards & Honours"
       subtitle={`Academic distinctions and national competition milestones achieved during my studies at ${PROFILE.university}.`}
     >
-      <div className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--bg)]">
+      <div className="divide-y divide-[var(--border)] spatial-float rounded-[10px] bg-[var(--bg-card)]">
         {AWARDS.map((award) => {
           const isAcademic =
             award.id === "deans-list" || award.id === "terbaik-program";

@@ -60,7 +60,7 @@ export default function CareersPage() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.18 }}
-            className="space-y-6 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-6"
+            className="space-y-6 spatial-float rounded-[10px] bg-[var(--bg-card)] p-5 sm:p-6"
           >
             <div className="border-b border-[var(--border)] pb-4">
               <div className="flex flex-wrap items-center gap-2">
@@ -183,7 +183,7 @@ export default function CareersPage() {
       {/* Side-by-Side Comparison Table */}
       <section className="space-y-3">
         <SectionHeading>pathway comparison matrix</SectionHeading>
-        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+        <div className="spatial-float overflow-x-auto rounded-[10px] bg-[var(--bg-card)]">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] font-mono text-[11px] text-[var(--ink-muted)]">

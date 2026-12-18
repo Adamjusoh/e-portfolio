@@ -68,7 +68,7 @@ export default function SkillsGapsPage() {
           {STRENGTHS.map((s) => (
             <div
               key={s.title}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4"
+              className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4"
             >
               <h3 className="font-mono text-xs font-bold text-[var(--ink)]">{s.title}</h3>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
@@ -101,7 +101,7 @@ export default function SkillsGapsPage() {
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+        <div className="spatial-float overflow-x-auto rounded-[10px] bg-[var(--bg-card)]">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] font-mono text-[11px] text-[var(--ink-muted)]">

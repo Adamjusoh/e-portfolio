@@ -74,7 +74,7 @@ export default function SelectedCareerPage() {
           <SectionHeading>how it connects to my academic background</SectionHeading>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4">
+          <div className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4">
             <h3 className="font-mono text-xs font-bold text-[var(--ink)]">
               Programming &amp; Software Architecture
             </h3>
@@ -84,7 +84,7 @@ export default function SelectedCareerPage() {
               understand how web/mobile applications leave traces when misused.
             </p>
           </div>
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4">
+          <div className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4">
             <h3 className="font-mono text-xs font-bold text-[var(--ink)]">
               Database Design &amp; Querying
             </h3>
@@ -94,7 +94,7 @@ export default function SelectedCareerPage() {
               database transaction logs.
             </p>
           </div>
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4">
+          <div className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4">
             <h3 className="font-mono text-xs font-bold text-[var(--ink)]">
               Data Analytics &amp; Machine Learning
             </h3>
@@ -104,7 +104,7 @@ export default function SelectedCareerPage() {
               security incidents from benign noise.
             </p>
           </div>
-          <div className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4">
+          <div className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4">
             <h3 className="font-mono text-xs font-bold text-[var(--ink)]">
               Network Security Coursework (CSA30203)
             </h3>
@@ -134,7 +134,7 @@ export default function SelectedCareerPage() {
           {NETWORK_SECURITY_PILLARS.map((pillar, idx) => (
             <div
               key={pillar.title}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4"
+              className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4"
             >
               <div className="flex items-center gap-2">
                 <NotionTag tint="blue">0{idx + 1}</NotionTag>
@@ -180,7 +180,7 @@ export default function SelectedCareerPage() {
           {PROJECT_TIES.map((p) => (
             <div
               key={p.name}
-              className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4"
+              className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-4"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-mono text-xs font-bold text-[var(--ink)]">{p.name}</h3>

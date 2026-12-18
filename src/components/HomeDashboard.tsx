@@ -200,7 +200,7 @@ export function HomeDashboard() {
           {/* Currently — sleek live status rows inside soft Spatial-rounded card */}
           <section className="space-y-2.5">
             <SectionHeading>currently</SectionHeading>
-            <ul className="spatial-float space-y-2 rounded-[10px] bg-[var(--bg)] p-3.5">
+            <ul className="spatial-float space-y-2 rounded-[10px] bg-[var(--bg-card)] p-3.5">
               {ACTIVE_FOCUS.map((item) => (
                 <li
                   key={item.label}
@@ -334,7 +334,7 @@ export function HomeDashboard() {
                         setOpenedFromCards(true);
                         setActiveProject(project);
                       }}
-                      className="spatial-card group flex flex-col overflow-hidden rounded-[12px] bg-[var(--bg)] p-2 text-left"
+                      className="spatial-card group flex flex-col overflow-hidden rounded-[12px] bg-[var(--bg-card)] p-2 text-left"
                     >
                       <ProjectVisual project={project} rounded />
                       <div className="flex flex-1 flex-col justify-between gap-2.5 px-2 pb-2 pt-3">
@@ -363,7 +363,7 @@ export function HomeDashboard() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  className="spatial-float overflow-x-auto rounded-[12px] bg-[var(--bg)]"
+                  className="spatial-float overflow-x-auto rounded-[12px] bg-[var(--bg-card)]"
                 >
                   <table className="w-full border-collapse text-left font-mono text-[13px]">
                     <thead>
@@ -446,7 +446,7 @@ export function HomeDashboard() {
           {/* Quotes */}
           <section className="space-y-3">
             <SectionHeading>quotes</SectionHeading>
-            <div className="spatial-float flex items-start gap-3 rounded-[10px] bg-[var(--bg)] p-4">
+            <div className="spatial-float flex items-start gap-3 rounded-[10px] bg-[var(--bg-card)] p-4">
               <span className="text-base leading-none">{PROFILE.quoteEmoji}</span>
               <p className="font-mono text-[13px] font-semibold italic leading-relaxed text-[var(--ink)]">
                 &ldquo;{PROFILE.quote}&rdquo;
@@ -521,7 +521,7 @@ export function HomeDashboard() {
                     type="button"
                     onClick={handleCopyEmail}
                     title="Click to copy email address"
-                    className="group flex w-full items-center justify-between gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-left transition-all duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] active:scale-[0.98]"
+                    className="spatial-float group flex w-full items-center justify-between gap-2 rounded-[8px] bg-[var(--bg-card)] px-3 py-2 text-left transition-all duration-150 hover:bg-[var(--bg-hover)] active:scale-[0.98]"
                   >
                     <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-[var(--ink)]">
                       <Mail className="h-3 w-3 shrink-0 text-[var(--ink-muted)]" />
@@ -599,7 +599,7 @@ export function HomeDashboard() {
               exit={openedFromCards ? undefined : { opacity: 0, scale: 0.96, y: 8 }}
               transition={MODAL_SPRING}
               onClick={(e) => e.stopPropagation()}
-              className="spatial-modal max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-[14px] bg-white p-2.5 dark:bg-[#222222]"
+              className="spatial-modal max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-[14px] bg-[#fffdf7] p-2.5 dark:bg-[#222222]"
             >
               <ProjectVisual project={activeProject} rounded />
 

@@ -16,7 +16,7 @@ export default function DevelopmentPlanPage() {
         {DEV_PLAN_STAGES.map((stage) => (
           <section
             key={stage.stage}
-            className="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-5 sm:p-6"
+            className="spatial-float rounded-[10px] bg-[var(--bg-card)] p-5 sm:p-6"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3.5">
               <div>
@@ -111,7 +111,7 @@ export default function DevelopmentPlanPage() {
       {/* Required 4-Column Career Development Summary Table */}
       <section className="space-y-3">
         <SectionHeading>career development summary table</SectionHeading>
-        <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+        <div className="spatial-float overflow-x-auto rounded-[10px] bg-[var(--bg-card)]">
           <table className="w-full border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] font-mono text-[11px] text-[var(--ink-muted)]">

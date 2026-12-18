@@ -188,7 +188,7 @@ export function PortfolioShell({
               {prevSection ? (
                 <Link
                   href={prevSection.slug}
-                  className="spatial-card group flex flex-col rounded-[12px] bg-[var(--bg)] p-4"
+                  className="spatial-card group flex flex-col rounded-[12px] bg-[var(--bg-card)] p-4"
                 >
                   <span className="flex items-center gap-1 font-mono text-[11px] text-[var(--ink-faint)]">
                     <ArrowLeft className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
@@ -201,7 +201,7 @@ export function PortfolioShell({
               ) : (
                 <Link
                   href="/"
-                  className="spatial-card group flex flex-col rounded-[12px] bg-[var(--bg)] p-4"
+                  className="spatial-card group flex flex-col rounded-[12px] bg-[var(--bg-card)] p-4"
                 >
                   <span className="flex items-center gap-1 font-mono text-[11px] text-[var(--ink-faint)]">
                     <ArrowLeft className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
@@ -216,7 +216,7 @@ export function PortfolioShell({
               {nextSection ? (
                 <Link
                   href={nextSection.slug}
-                  className="spatial-card group flex flex-col items-end rounded-[12px] bg-[var(--bg)] p-4 text-right"
+                  className="spatial-card group flex flex-col items-end rounded-[12px] bg-[var(--bg-card)] p-4 text-right"
                 >
                   <span className="flex items-center gap-1 font-mono text-[11px] text-[var(--ink-faint)]">
                     Next
@@ -229,7 +229,7 @@ export function PortfolioShell({
               ) : (
                 <Link
                   href="/"
-                  className="spatial-card group flex flex-col items-end rounded-[12px] bg-[var(--bg)] p-4 text-right"
+                  className="spatial-card group flex flex-col items-end rounded-[12px] bg-[var(--bg-card)] p-4 text-right"
                 >
                   <span className="flex items-center gap-1 font-mono text-[11px] text-[var(--ink-faint)]">
                     Home
