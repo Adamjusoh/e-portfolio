@@ -528,7 +528,7 @@ export function HomeDashboard() {
 
           {/* Let's Connect — Social accounts & contact only */}
           <section className="space-y-3">
-            <SectionHeading>let&apos;s connect</SectionHeading>
+            <SectionHeading>contact</SectionHeading>
             <ul className="space-y-1.5 font-mono text-[13px]">
               <li>
                 <a
