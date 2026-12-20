@@ -14,28 +14,34 @@ const RESPONSIBILITIES = [
 
 const PROJECT_TIES = [
   {
-    name: "Deep Learning RF Interference & Threat Classification (FYP)",
+    name: "3108 CTF: Warisan Takhta (Bahtera Siber)",
+    tag: "Forensics Spark · Wireshark",
+    detail:
+      "My starting point in digital forensics. During the forensics track, I inspected unknown capture files in Wireshark, followed hidden clues, reconstructed the communication inside the files, and successfully recovered the CTF flag, proving firsthand how much I enjoy hands-on digital investigation.",
+  },
+  {
+    name: "Project Overwatch (SEDIC 2026, Top 10) -> Final Year Project (FYP)",
     tag: "ML & Threat Classification",
     detail:
-      "My Final Year Project uses 1D-CNN deep learning to classify radio frequency interference and malicious signal threats in contested electromagnetic environments alongside an operator dashboard. The workflow—cleaning noisy telemetry, distinguishing genuine threats from benign background patterns, and visualising confidence metrics—mirrors how forensic analysts triage high-volume network anomalies.",
+      "My Final Year Project (Deep Learning-Based RF Interference & Threat Classification in Contested Electromagnetic Environments) is a direct continuation of Project Overwatch. Building a 1D-CNN on 1024×2 I/Q waveforms to separate civilian RadioML 2018 signals from electronic-warfare threats (RADAR_LFM, FHSS, JAMMING) alongside the 'Vicky' Streamlit waterfall/STFT dashboard honed the exact noise-filtering and false-positive evaluation habits required in DFIR triage.",
   },
   {
-    name: "Project Overwatch — SEDIC 2026 (Top 10 / Grand Finalist)",
-    tag: "Applied Threat Analytics",
+    name: "Post-Quantum Secure Code Reviewer (Agentic AI Cybersecurity Hackathon 2026)",
+    tag: "Tamper-Evident Audit & PQC",
     detail:
-      "With Team Witwicky, I handled data preprocessing, model training, evaluation, and dashboard development for RF threat classification. Evaluating false positives and documenting repeatable experiments strengthened the exact analytical rigour required in forensic investigations.",
+      "Built with Team QUANTHOR (participated with certificate, not selected as finalist) using FastAPI, a 5-node LangGraph Human-in-the-Loop workflow, Python AST / Java static analysis, and Gemini to detect quantum-vulnerable crypto and propose NIST FIPS 203/204/205 (ML-KEM & ML-DSA) patches. Crucially, it writes a SHA-256 hash-chained audit trail that mirrors real forensic chain-of-custody logging.",
   },
   {
-    name: "TelcoPulse AI — AI Talent Bootcamp 2026 (Top 7 Finalist)",
-    tag: "Network Behaviour",
+    name: "Oratrice: Private AI Legal Workspace (ILMUcode Jom Bina 2026, Contributor)",
+    tag: "Privacy & Citation Integrity",
     detail:
-      "Representing UniSZA, I helped design an AI-powered predictive analytics concept for telecommunications networks—deepening my appreciation for normal vs. abnormal network baselines.",
+      "Contributed UI/UX redesign exploration, Bahasa Malaysia copy, iPhone PWA testing, and end-to-end QA for Team ANV's bilingual legal workspace. Working on a system that enforces automatic Malaysian NRIC redaction, zero-capture AI calls, and verbatim pinpoint PDF citations reinforced the same evidence-verification mindset required in forensic reporting.",
   },
   {
-    name: "Software & Database Projects (UniScout, Run2You, Recall, Retail BI)",
-    tag: "System Literacy",
+    name: "Full-Stack & Mobile Systems (Run2You, UniScout, Recall, TelcoPulse AI)",
+    tag: "System & Audit Literacy",
     detail:
-      "Building full-stack web apps, Flutter mobile apps, SQL schemas, and BI dashboards means I understand how web requests, authentication flows, and databases work underneath—making it much easier to interpret server logs and database audit trails during an investigation.",
+      "Shipping Run2You (live CodeIgniter 4 app with 3-role RBAC & CSV financial audits), Recall (Sem 4 Flutter + Firebase Auth/Firestore + SM-2 + QR sharing & Admin dashboard), and UniScout (ongoing Flutter + PHP 8 REST API + 11-table MySQL schema using domain-prefixed IDs like ACC-1001 to prevent IDOR enumeration) means I understand how web/mobile apps generate logs and database artifacts underneath.",
   },
 ];
 
@@ -50,20 +56,25 @@ export default function SelectedCareerPage() {
       {/* Justification */}
       <NotionCallout icon="🎯" title="Why I Selected Digital Forensics & Incident Response (DFIR) Analyst">
         <p>
-          Among all security careers,{" "}
+          My passion for{" "}
           <strong className="font-semibold text-[var(--ink)]">
-            Digital Forensics &amp; Incident Response (DFIR) Analyst
+            Digital Forensics &amp; Incident Response (DFIR)
           </strong>{" "}
-          resonates most strongly with me because I genuinely enjoy{" "}
-          <strong className="font-semibold text-[var(--ink)]">investigating</strong>—asking
-          how an anomaly occurred, tracing digital clues across systems, and proving a
-          timeline with hard evidence. At the same time, my primary computing strengths in{" "}
+          started with a specific turning point: joining{" "}
+          <strong className="font-semibold text-[var(--ink)]">
+            3108 CTF: Warisan Takhta (Bahtera Siber)
+          </strong>
+          . During the forensics challenge, I opened unknown capture files in{" "}
+          <strong className="font-semibold text-[var(--ink)]">Wireshark</strong>, followed subtle
+          clues across packets, reconstructed how the systems communicated, and successfully
+          captured the CTF key. That experience showed me how deeply I enjoy{" "}
+          <strong className="font-semibold text-[var(--ink)]">investigating</strong>, and the
+          interest has only grown stronger since. At the same time, my core computing strengths in{" "}
           <strong className="font-semibold text-[var(--ink)]">
             Data Analytics, AI/ML, and Software Development
           </strong>{" "}
-          are not left behind; instead, they become a rare competitive advantage in modern
-          investigations where analysts must parse massive log volumes, automate PCAP
-          correlation in Python, and evaluate AI-generated threats.
+          become a direct advantage in modern DFIR, where analysts parse massive log volumes,
+          automate PCAP correlation in Python, and evaluate AI-assisted security tools.
         </p>
       </NotionCallout>
 
@@ -124,7 +135,7 @@ export default function SelectedCareerPage() {
           <SectionHeading>where network security is relevant to this role</SectionHeading>
         </div>
         <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
-          Almost every modern cyber incident traverses a network—from initial phishing or
+          Almost every modern cyber incident traverses a network, from initial phishing or
           exploit delivery to credential abuse, lateral movement, and data exfiltration.
           Network security knowledge is therefore indispensable to a Digital Forensics
           Analyst across five core areas:

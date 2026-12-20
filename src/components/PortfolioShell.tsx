@@ -142,7 +142,7 @@ export function PortfolioShell({
       </div>
 
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[252px_minmax(0,1fr)] xl:grid-cols-[268px_minmax(0,1fr)] xl:gap-12">
-        {/* Left Notion Page-Tree Sidebar — matches Homepage explore icons & micro-motion */}
+        {/* Left Notion Page-Tree Sidebar: matches Homepage explore icons & micro-motion */}
         <aside className="hidden lg:block">
           <div className="sticky top-16 space-y-5">
             <Link
@@ -232,14 +232,11 @@ export function PortfolioShell({
           className="min-w-0"
         >
           <header className="border-b border-[var(--border)] pb-5">
-            {(letter || rubricCriterion) && (
+            {letter && (
               <div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--ink-muted)]">
-                {letter && (
-                  <span className="rounded-[5px] bg-[var(--accent-blue)] px-1.5 py-0.5 font-semibold text-white">
-                    Section {letter}
-                  </span>
-                )}
-                {rubricCriterion && <span>{rubricCriterion}</span>}
+                <span className="rounded-[5px] bg-[var(--accent-blue)] px-1.5 py-0.5 font-semibold text-white">
+                  Section {letter}
+                </span>
               </div>
             )}
             <h1 className="font-mono text-[26px] font-bold leading-tight tracking-[-0.03em] text-[var(--ink)] sm:text-[34px]">

@@ -63,8 +63,8 @@ const FOLDERS: SpatialFolderGroup[] = [
         imagePath: "/evidence/anugerah-terbaik-cert.jpg",
       },
       {
-        id: "dean-sem2",
-        title: "Dean's List Award — Semester II",
+        id: "dean-sem2-2526",
+        title: "Dean's List Award (Sem II 2025/2026)",
         issuer: "UniSZA Faculty of Informatics & Computing",
         date: "Dec 2026",
         badge: "Dean's List",
@@ -72,13 +72,31 @@ const FOLDERS: SpatialFolderGroup[] = [
         imagePath: "/evidence/deans-list-sem2.jpg",
       },
       {
-        id: "dean-sem1",
-        title: "Dean's List Award — Semester I",
+        id: "dean-sem1-2526",
+        title: "Dean's List Award (Sem I 2025/2026)",
         issuer: "UniSZA Faculty of Informatics & Computing",
         date: "Dec 2026",
         badge: "Dean's List",
         tint: "blue",
         imagePath: "/evidence/deans-list-sem1.jpg",
+      },
+      {
+        id: "dean-sem2-2425",
+        title: "Dean's List Award (Sem II 2024/2025)",
+        issuer: "UniSZA Faculty of Informatics & Computing",
+        date: "Nov 2025",
+        badge: "Dean's List",
+        tint: "blue",
+        imagePath: "/evidence/deans-list-2024-sem2.jpg",
+      },
+      {
+        id: "dean-sem1-2425",
+        title: "Dean's List Award (Sem I 2024/2025)",
+        issuer: "UniSZA Faculty of Informatics & Computing",
+        date: "Nov 2025",
+        badge: "Dean's List",
+        tint: "blue",
+        imagePath: "/evidence/deans-list-2024-sem1.jpg",
       },
     ],
   },
@@ -91,7 +109,7 @@ const FOLDERS: SpatialFolderGroup[] = [
     items: [
       {
         id: "sedic-booth",
-        title: "Project Overwatch — SEDIC 2026 Showcase",
+        title: "Project Overwatch (SEDIC 2026 Showcase)",
         issuer: "Team Witwicky · TM ONE Exhibition Hall",
         date: "Oct 2026",
         badge: "Top 10 / Grand Finalist",
@@ -100,7 +118,7 @@ const FOLDERS: SpatialFolderGroup[] = [
       },
       {
         id: "sedic-cert",
-        title: "SEDIC 2026 Certificate — Team Witwicky",
+        title: "SEDIC 2026 Certificate (Team Witwicky)",
         issuer: "UPNM · IEEE · STRIDE",
         date: "Oct 2026",
         badge: "RF Threat Track",
@@ -109,7 +127,7 @@ const FOLDERS: SpatialFolderGroup[] = [
       },
       {
         id: "telcopulse",
-        title: "TelcoPulse AI — AI Talent Bootcamp 2026",
+        title: "TelcoPulse AI (AI Talent Bootcamp 2026)",
         issuer: "Represented UniSZA · TalentCorp & CelcomDigi",
         date: "2026",
         badge: "Top 7 Finalist",
@@ -118,7 +136,7 @@ const FOLDERS: SpatialFolderGroup[] = [
       },
       {
         id: "smartthink",
-        title: "SmartThink Olympiad 2026 — Team Triple T",
+        title: "SmartThink Olympiad 2026 (Team Triple T)",
         issuer: "UniSZA Kampus Besut",
         date: "Jun 2026",
         badge: "1st Runner-Up",
@@ -154,7 +172,7 @@ const FOLDERS: SpatialFolderGroup[] = [
     items: [
       {
         id: "ctf-3108",
-        title: "3108 CTF — Warisan Takhta",
+        title: "3108 CTF: Warisan Takhta",
         issuer: "Bahtera Siber · ASK Pentest · MCCO",
         date: "2026",
         badge: "CTF",
@@ -166,7 +184,7 @@ const FOLDERS: SpatialFolderGroup[] = [
         title: "CyberSAFE Untuk Rakyat",
         issuer: "Ministry of Digital Malaysia",
         date: "Sep 2026",
-        badge: "40 hrs",
+        badge: "CyberSAFE",
         tint: "rose",
         imagePath: "/evidence/cybersafe-rakyat.jpg",
       },
@@ -175,7 +193,7 @@ const FOLDERS: SpatialFolderGroup[] = [
         title: "Cloud Untuk Rakyat",
         issuer: "Ministry of Digital Malaysia",
         date: "Sep 2026",
-        badge: "40 hrs",
+        badge: "Cloud",
         tint: "blue",
         imagePath: "/evidence/cloud-rakyat.jpg",
       },
@@ -211,7 +229,7 @@ const FOLDERS: SpatialFolderGroup[] = [
         title: "AI Safety",
         issuer: "Ministry of Digital Malaysia",
         date: "Sep 2026",
-        badge: "40 hrs",
+        badge: "AI Safety",
         tint: "purple",
         imagePath: "/evidence/ai-safety.jpg",
       },
@@ -238,7 +256,7 @@ const FOLDERS: SpatialFolderGroup[] = [
         title: "Agentic AI For All",
         issuer: "Ministry of Digital Malaysia",
         date: "Sep 2026",
-        badge: "40 hrs",
+        badge: "Agentic AI",
         tint: "purple",
         imagePath: "/evidence/agentic-ai-mod.jpg",
       },
@@ -341,7 +359,7 @@ export default function AwardsPage() {
           <p className="font-mono text-xs text-[var(--ink-muted)]">
             {activeFolder
               ? "Click another folder to switch, or click the active folder to close"
-              : "4 folders · 24 verified certificates & awards — click any folder to open"}
+              : "4 folders · 26 verified certificates & awards. Click any folder to open"}
           </p>
           {activeFolder && (
             <button

@@ -12,17 +12,17 @@ const INTEREST_AREAS = [
   {
     title: "Artificial Intelligence & Machine Learning",
     detail:
-      "I am drawn to training and evaluating machine learning and deep learning models—such as my 1D-CNN RF threat classifier—to detect anomalies automatically.",
+      "I am drawn to training and evaluating machine learning and deep learning models, such as my 1D-CNN RF threat classifier, to detect anomalies automatically.",
   },
   {
     title: "Digital Forensics & Investigation",
     detail:
-      "Within cybersecurity, I am most drawn to digital forensics because I enjoy investigating how incidents unfold: tracing digital footprints, correlating logs, and reconstructing timelines objectively.",
+      "My interest in digital forensics began during 3108 CTF: Warisan Takhta (Bahtera Siber), where I captured a forensics flag by inspecting unknown files in Wireshark, uncovering clues, and reconstructing hidden communications. That investigative thrill has grown steadily ever since.",
   },
   {
     title: "Software Development",
     detail:
-      "My degree programme has given me practical grounding in programming, relational databases, and web/mobile architecture—helping me understand the systems I investigate.",
+      "My degree programme has given me practical grounding in programming, relational databases, and web/mobile architecture, helping me understand the systems I investigate.",
   },
 ];
 
@@ -59,9 +59,10 @@ export default function BackgroundPage() {
           </p>
           <p>
             Throughout my studies, participating in academic software projects, machine learning
-            research, and national technology competitions (SEDIC 2026, AI Talent Bootcamp 2026,
-            and AI4SDGs 2026) has shaped how I approach computing: I enjoy solving messy,
-            real-world problems using data, analytical reasoning, and well-engineered software.
+            research, and national competitions (SEDIC 2026, AI Talent Bootcamp 2026,
+            AI4SDGs 2026, ILMUcode Jom Bina 2026, and the Agentic AI Cybersecurity Hackathon 2026)
+            has shaped how I approach computing: I enjoy solving messy, real-world problems using
+            data, analytical reasoning, and well-engineered software.
           </p>
           <p>
             While my broader career interest lies in{" "}
@@ -69,9 +70,16 @@ export default function BackgroundPage() {
               Data Analytics, AI &amp; Machine Learning
             </strong>
             , within cybersecurity I am specifically drawn to{" "}
-            <strong className="font-semibold text-[var(--ink)]">Digital Forensics</strong>{" "}
-            because I enjoy the investigative mindset—piecing together logs, network traffic,
-            and behavioral clues to uncover what actually happened during an incident.
+            <strong className="font-semibold text-[var(--ink)]">Digital Forensics</strong>.
+            That interest started when I joined{" "}
+            <strong className="font-semibold text-[var(--ink)]">
+              3108 CTF: Warisan Takhta (Bahtera Siber)
+            </strong>{" "}
+            and solved a forensics challenge by inspecting unknown capture files in{" "}
+            <strong className="font-semibold text-[var(--ink)]">Wireshark</strong>, uncovering
+            hidden clues, understanding how hosts communicated inside the files, and capturing
+            the CTF flag. That hands-on investigative breakthrough sparked a genuine passion that
+            continues to grow.
           </p>
         </div>
       </section>
@@ -114,7 +122,7 @@ export default function BackgroundPage() {
               {AWARDS.map((a) => (
                 <li key={a.id} className="flex items-start justify-between gap-2">
                   <span>
-                    <strong className="font-medium text-[var(--ink)]">{a.title}</strong> —{" "}
+                    <strong className="font-medium text-[var(--ink)]">{a.title}</strong> ·{" "}
                     {a.issuer}
                   </span>
                   {a.highlight && (
@@ -204,7 +212,7 @@ export default function BackgroundPage() {
           <strong className="font-semibold text-[var(--ink)]">
             Digital Forensics &amp; Incident Response (DFIR) Analyst
           </strong>
-          —combining my passion for investigating cyber incidents with my strengths in
+          , combining my passion for investigating cyber incidents with my strengths in
           Data Analytics, Machine Learning, and Software Development.
         </p>
       </NotionCallout>

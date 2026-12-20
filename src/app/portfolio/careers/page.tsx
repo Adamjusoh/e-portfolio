@@ -19,9 +19,9 @@ export default function CareersPage() {
       subtitle="Comparing three security-related computing careers tailored to my combined interests in digital investigation, data analytics, and AI/ML."
       rubricCriterion="Career Exploration (5 marks)"
     >
-      {/* Interactive Notion-Style Pathway Tabs */}
+      {/* Interactive Stacked Notion-Style Pathway Tabs (01, 02, 03 stacked vertically) */}
       <section className="space-y-4">
-        <div className="flex flex-wrap gap-2 border-b border-[var(--border)] pb-3">
+        <div className="flex flex-col gap-2 border-b border-[var(--border)] pb-4">
           {CAREER_PATHWAYS.map((career, idx) => {
             const isSelected = career.id === selectedId;
             return (
@@ -29,7 +29,7 @@ export default function CareersPage() {
                 key={career.id}
                 type="button"
                 onClick={() => setSelectedId(career.id)}
-                className={`relative rounded-[8px] px-3.5 py-2 text-left font-mono text-xs transition-all duration-150 active:scale-[0.97] ${
+                className={`relative flex w-full items-center justify-between rounded-[8px] px-3.5 py-2.5 text-left font-mono text-xs transition-all duration-150 active:scale-[0.99] ${
                   isSelected
                     ? "font-bold text-[var(--ink)]"
                     : "text-[var(--ink-muted)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
@@ -39,14 +39,18 @@ export default function CareersPage() {
                   <motion.span
                     layoutId="careerTabPill"
                     transition={{ type: "spring", stiffness: 520, damping: 35, mass: 0.68 }}
-                    className="spatial-float absolute inset-0 rounded-[8px] bg-[var(--bg-card)]"
+                    className="spatial-float absolute inset-0 rounded-[8px] border-l-[3px] border-[var(--accent-blue)] bg-[var(--bg-card)]"
                   />
                 )}
-                <span className="relative z-10 flex items-center gap-2">
+                <span className="relative z-10 flex items-center gap-2.5">
                   <span className="text-[var(--ink-faint)]">0{idx + 1}</span>
                   <span>{career.title}</span>
-                  {career.selected && <NotionTag tint="rose">Selected</NotionTag>}
                 </span>
+                {career.selected && (
+                  <span className="relative z-10">
+                    <NotionTag tint="rose">Selected</NotionTag>
+                  </span>
+                )}
               </button>
             );
           })}

@@ -11,7 +11,7 @@ const STRENGTHS = [
   {
     title: "Programming & Software Engineering",
     detail:
-      "Solid academic foundation in Python, Java, PHP, TypeScript/JavaScript, and Dart—enabling me to write forensic parsing scripts and understand application behaviour.",
+      "Solid academic foundation in Python, Java, PHP, TypeScript/JavaScript, and Dart, enabling me to write forensic parsing scripts and understand application behaviour.",
   },
   {
     title: "Data Analytics & Machine Learning",
@@ -26,7 +26,7 @@ const STRENGTHS = [
   {
     title: "Independent Learning Agility",
     detail:
-      "Willingness to pick up unfamiliar domains rapidly—such as transitioning from software engineering into RF deep learning, Next.js, and hands-on Wireshark/HTB practice.",
+      "Willingness to pick up unfamiliar domains rapidly, such as transitioning from software engineering into RF deep learning, Next.js, and hands-on Wireshark/HTB practice.",
   },
 ];
 

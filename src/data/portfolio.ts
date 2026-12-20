@@ -83,11 +83,11 @@ export const PORTFOLIO_SECTIONS: PortfolioSectionMeta[] = [
     id: "evidence",
     letter: "H",
     slug: "/portfolio/evidence",
-    shortTitle: "Evidence & References",
-    title: "Supporting Evidence & References",
-    rubricCriterion: "Supporting Evidence & References (5 marks)",
+    shortTitle: "Supporting Evidence",
+    title: "Supporting Evidence & Industry Benchmarks",
+    rubricCriterion: "Supporting Evidence",
     summary:
-      "Academic awards, competition projects, real Malaysian job advertisements, NICE/NIST/NACSA frameworks, certification requirements, and cited references.",
+      "Verified academic awards, competition projects, real Malaysian DFIR job advertisements, cybersecurity & AI credentials, and updated CV.",
   },
 ];
 
@@ -216,7 +216,7 @@ export const CAREER_PATHWAYS: CareerPathway[] = [
     title: "AI / ML Security Analyst",
     subtitle: "Building ML-driven defences and investigating AI-enabled threats",
     overview:
-      "An AI/ML Security Analyst sits at the intersection of artificial intelligence and cybersecurity—both developing machine learning models that automate threat detection and investigating emerging AI risks such as deepfakes, prompt injection, model abuse, and adversarial attacks.",
+      "An AI/ML Security Analyst sits at the intersection of artificial intelligence and cybersecurity, both developing machine learning models that automate threat detection and investigating emerging AI risks such as deepfakes, prompt injection, model abuse, and adversarial attacks.",
     mainResponsibilities: [
       "Develop and evaluate ML/deep learning models for malware classification, phishing detection, and network anomaly triage.",
       "Investigate AI-enabled threats including synthetic media/deepfake campaigns, automated social engineering, and bot networks.",
@@ -359,7 +359,7 @@ export const FUTURE_TRENDS: FutureTrend[] = [
     title: "Malaysia's Cyber Security Act 2024 (Act 854) & Post-Quantum Readiness",
     tag: "Regulation & Cryptography",
     overview:
-      "In Malaysia, the Cyber Security Act 2024 (Act 854) strengthens national cyber resilience by introducing mandatory governance, risk assessment, and timely incident reporting obligations for Critical National Information Infrastructure (NCII) sectors. Globally, advances in quantum computing are also accelerating the transition to NIST post-quantum cryptographic standards.",
+      "In Malaysia, the Cyber Security Act 2024 (Act 854) strengthens national cyber resilience by introducing mandatory governance, risk assessment, and timely incident reporting obligations for Critical National Information Infrastructure (NCII) sectors. Globally, advances in quantum computing are also accelerating the transition to NIST post-quantum cryptographic standards (FIPS 203 ML-KEM, FIPS 204 ML-DSA, FIPS 205 SLH-DSA), a shift I explored hands-on when co-building a Post-Quantum Secure Code Reviewer with Team QUANTHOR during the Agentic AI Cybersecurity Hackathon 2026.",
     howItChangesCareer:
       "Stricter statutory incident-reporting timelines under Act 854 increase local demand for structured, rapid forensic investigation across Malaysian banks, telcos, utilities, government agencies, and MSSPs. Simultaneously, analysts must understand evolving cryptographic standards to assess 'harvest now, decrypt later' risks and preserve long-term evidence integrity.",
     newSkillsNeeded: [
@@ -384,37 +384,37 @@ export const COMPETENCY_GAPS: CompetencyGapRow[] = [
   {
     requirement: "Python & Scripting",
     currentCapability: "Intermediate",
-    evidence: "FYP 1D-CNN pipeline, Project Overwatch, academic Python projects",
+    evidence: "Project Overwatch → FYP 1D-CNN pipeline, FastAPI/LangGraph PQC Reviewer, academic Python projects",
     gap: "Minor",
     improvementNeeded: "Write forensic automation scripts for PCAP/log parsing (Scapy, regex, timeline builders)",
   },
   {
     requirement: "Data Analytics & Visualisation",
     currentCapability: "Developing to Intermediate",
-    evidence: "Pandas/NumPy preprocessing, Retail BI Dashboard, Streamlit operator UI",
+    evidence: "Pandas/NumPy preprocessing, Streamlit 'Vicky' RF operator GUI, data analysis coursework",
     gap: "Minor",
     improvementNeeded: "Apply statistical outlier detection to multi-source security event logs",
   },
   {
     requirement: "Machine Learning & Classification",
     currentCapability: "Developing to Intermediate",
-    evidence: "FYP 1D-CNN RF Threat Classification, SEDIC Top 10, AI Talent Bootcamp Top 7",
+    evidence: "Project Overwatch (SEDIC Top 10) → FYP 1D-CNN RF Classifier, AI Talent Bootcamp Top 7",
     gap: "Minor",
     improvementNeeded: "Adapt anomaly detection and explainability methods to imbalanced intrusion datasets",
   },
   {
     requirement: "Database & Querying (SQL)",
     currentCapability: "Intermediate (Academic)",
-    evidence: "UniScout, Run2You, MySQL & Firestore coursework projects",
+    evidence: "UniScout (11-table MySQL 8.0 + PHP API), Run2You (CodeIgniter 4), Recall (Firestore)",
     gap: "Minor",
     improvementNeeded: "Practise high-volume log querying and learn Kusto Query Language (KQL) for SIEM",
   },
   {
     requirement: "Network Fundamentals & Packet Analysis",
-    currentCapability: "Foundational",
-    evidence: "CSA30203 Network Security coursework & introductory Wireshark labs",
+    currentCapability: "Foundational to Developing",
+    evidence: "3108 CTF Warisan Takhta Wireshark forensics flag capture & CSA30203 coursework",
     gap: "Moderate",
-    improvementNeeded: "Deepen TCP/IP, DNS, HTTP/TLS analysis and practise reconstructing real attack PCAPs",
+    improvementNeeded: "Deepen TCP/IP, DNS, HTTP/TLS analysis and practise reconstructing multi-stage attack PCAPs",
   },
   {
     requirement: "OS Internals & Log Forensics (Windows/Linux)",
@@ -440,7 +440,7 @@ export const COMPETENCY_GAPS: CompetencyGapRow[] = [
   {
     requirement: "Chain of Custody, Ethics & Local Regulation",
     currentCapability: "Foundational",
-    evidence: "CSA30203 coursework (Act 854 & ethical tool-use awareness)",
+    evidence: "CSA30203 (Act 854), PQC Reviewer SHA-256 hash-chained audit logs, Oratrice NRIC masking QA",
     gap: "Moderate",
     improvementNeeded: "Practise documenting SHA-256 evidence hashes and writing formal forensic case reports",
   },
@@ -605,35 +605,35 @@ export const REFLECTION_ITEMS: ReflectionItem[] = [
   {
     question: "1. What did I learn about my selected career?",
     answer: [
-      "Through exploring Digital Forensics & Incident Response (DFIR) Analyst alongside Security Analytics and AI Security, I learned that digital investigation is far more disciplined than simply running security tools. Every finding must be reproducible, properly preserved with integrity hashes, and explained clearly so both technical responders and non-technical stakeholders can act on it.",
-      "I also discovered how strongly modern forensics intersects with my core interests in Data Analytics and AI/ML. Today's incidents span thousands of cloud events, network packets, and even synthetic media—meaning investigators who can write Python scripts, analyse structured datasets, and build anomaly models bring real leverage to an investigative team.",
+      "My curiosity in digital forensics began during 3108 CTF: Warisan Takhta (Bahtera Siber), where inspecting unknown capture files in Wireshark, tracing hidden clues, and reconstructing communications to capture the CTF flag gave me a genuine rush of discovery. Through researching the Digital Forensics & Incident Response (DFIR) Analyst pathway for this portfolio, I learned how that investigative curiosity scales into a disciplined profession where every finding must be reproducible, preserved with cryptographic integrity hashes, and communicated clearly to responders and stakeholders.",
+      "I also discovered how strongly modern DFIR intersects with my core interests in Data Analytics and AI/ML. Today's incidents span thousands of cloud events, network packets, and even synthetic media, meaning investigators who can write Python scripts, analyse structured datasets, and build anomaly models bring real leverage to an investigative team.",
     ],
   },
   {
     question: "2. How has my understanding of network security changed?",
     answer: [
-      "Before this course and e-portfolio, I mostly viewed network security as preventative defence—putting up firewalls, encrypting traffic, and blocking unauthorised access. I now see network security as a full lifecycle that includes continuous visibility, behavioural analysis, post-incident investigation, and regulatory accountability (such as Malaysia's Cyber Security Act 2024).",
-      "Crucially, I learned that network traffic and logs act like digital footprints: even when a preventative control is bypassed, packet captures, DNS queries, and identity logs allow an investigator to trace how an attacker moved and prevent the same breach from repeating.",
+      "Before this course and my CTF experience, I mostly viewed network security as preventative defence: putting up firewalls, encrypting traffic, and blocking unauthorised access. I now see network security as a full lifecycle that includes continuous visibility, behavioural analysis, post-incident investigation, and regulatory accountability (such as Malaysia's Cyber Security Act 2024).",
+      "Opening unknown capture files in Wireshark during 3108 CTF made that lesson concrete: network traffic and system logs act like digital footprints. Even when a preventative control is bypassed, packet captures, DNS queries, and identity logs let an investigator reconstruct exactly how hosts communicated and stop the same breach from repeating.",
     ],
   },
   {
     question: "3. Which of my existing skills could help me enter this career?",
     answer: [
-      "My strongest transferable assets are Python programming, data preprocessing, machine learning evaluation, and software/database engineering from my BSc Software Development programme at UniSZA. Building 1D-CNN RF threat classifiers for my FYP and Project Overwatch (SEDIC Top 10) taught me how to clean noisy telemetry, spot subtle signal anomalies, and present clear analytical dashboards.",
-      "Equally important, my experience pitching in national competitions (TelcoPulse AI, AI4SDGs) and collaborating on full-stack projects (UniScout, Run2You, Recall) built the teamwork, problem-solving, and structured communication needed when documenting complex investigations.",
+      "My strongest transferable assets are Python programming, data preprocessing, machine learning evaluation, and software/database engineering from my BSc Software Development programme at UniSZA. Carrying Project Overwatch (SEDIC 2026 Top 10) directly forward into my Final Year Project (1D-CNN RF threat classification) taught me how to clean noisy telemetry, spot subtle anomalies, and build operator-ready Streamlit dashboards, while co-building our PQC Secure Code Reviewer gave me hands-on exposure to LangGraph workflows and SHA-256 hash-chained audit trails.",
+      "Equally important, contributing UI/UX and QA to Oratrice (ILMUcode Jom Bina 2026), shipping full-stack and mobile projects (Run2You, Recall, UniScout), and pitching in national competitions (TelcoPulse AI, AI4SDGs) built the system literacy, teamwork, and clear reporting habits needed during real forensic investigations.",
     ],
   },
   {
     question: "4. What is my most important competency gap?",
     answer: [
-      "My biggest gap is hands-on operational experience with dedicated digital forensics artifacts and tools—specifically Windows/Linux event log forensics, disk and memory analysis (Autopsy, Volatility), SIEM querying (KQL), and formal chain-of-custody documentation.",
+      "My biggest gap is hands-on operational experience with dedicated digital forensics artifacts and tools, specifically Windows/Linux event log forensics, disk and memory analysis (Autopsy, Volatility), SIEM querying (KQL), and formal chain-of-custody documentation.",
       "Having strong Python and machine learning fundamentals is valuable, but without deep fluency in how operating systems and network protocols behave during a real intrusion, an analyst can misinterpret evidence or miss critical indicators.",
     ],
   },
   {
     question: "5. What is the first action I am personally committed to taking?",
     answer: [
-      "My immediate first step is to strengthen my practical network investigation skills by completing structured Wireshark packet-analysis exercises and Hack The Box (HTB) DFIR/Sherlock labs—documenting every investigation step and timeline cleanly in a public GitHub study log.",
+      "My immediate first step is to strengthen my practical network investigation skills by completing structured Wireshark packet-analysis exercises and Hack The Box (HTB) DFIR/Sherlock labs, documenting every investigation step and timeline cleanly in a public GitHub study log.",
       "Starting with small, repeatable weekly labs lets me pair my existing Python scripting habits with real network and log evidence right away, building steady momentum toward my 2027 forensic dashboard project and 2028 internship.",
     ],
   },
@@ -645,9 +645,8 @@ export interface EvidenceCard {
   title: string;
   subtitle: string;
   details: string[];
-  status: "Verified" | "Placeholder Ready";
-  imagePath?: string;
-  imageSlotHint?: string;
+  status: "Verified";
+  imagePath: string;
   linkUrl?: string;
   linkLabel?: string;
 }
@@ -656,52 +655,114 @@ export const EVIDENCE_ITEMS: EvidenceCard[] = [
   {
     id: "ev-academic",
     category: "Academic",
-    title: "UniSZA Anugerah Terbaik Program & Dean's List",
-    subtitle: "Majlis Anugerah Cemerlang (Dec 2026) · CGPA 3.89",
+    title: "UniSZA Anugerah Terbaik Program & 4x Dean's List",
+    subtitle: "Majlis Anugerah Cemerlang (2025 & 2026) · CGPA 3.89",
     details: [
       "Anugerah Terbaik Program recipient for BSc CS (Software Development), Sem II 2025/2026.",
-      "Dean's List Award recipient across Semester I & Semester II Sesi 2025/2026.",
+      "4x consecutive Dean's List Award recipient across 2024/2025 (Sem I & II) and 2025/2026 (Sem I & II).",
       "Semester 5 standing at UniSZA Kampus Besut; expected graduation July/August 2028.",
     ],
     status: "Verified",
     imagePath: "/evidence/anugerah-terbaik-stage.jpg",
   },
   {
+    id: "ev-job-ssquad-dfir",
+    category: "Job Market",
+    title: "Job Ad: Digital Forensics & Incident Response (DFIR) Analyst",
+    subtitle: "S SQUAD SDN. BHD. · Kuala Lumpur · RM 4,333 - RM 6,000 / mo (JobStreet MY)",
+    details: [
+      "Core duties: memory, disk, and network forensics across endpoints, servers, and cloud logs while preserving chain of custody.",
+      "Required tooling: Autopsy, Volatility, Wireshark, FTK, KAPE, Velociraptor, plus SIEM (Microsoft Sentinel, Splunk, Elastic) and EDR platforms.",
+      "Directly validates the exact toolset and competency gaps planned in Sections E and F.",
+    ],
+    status: "Verified",
+    imagePath: "/evidence/job-ad-dfir-ssquad.jpg",
+    linkUrl: "https://my.jobstreet.com/job/96510733",
+    linkLabel: "View JobStreet Listing",
+  },
+  {
+    id: "ev-job-pwc-ir",
+    category: "Job Market",
+    title: "Job Ad: Senior Associate - Incident Response Lead",
+    subtitle: "PwC Malaysia · KLCC, Kuala Lumpur · Big 4 Cyber Assurance (JobStreet MY)",
+    details: [
+      "Leads investigations into ransomware, compromised identities, persistence, lateral movement, and suspected data exfiltration.",
+      "Requires strict evidence integrity, collection records, access restrictions, and chain-of-custody documentation across endpoint, network, and cloud telemetry.",
+      "Demonstrates clear mid-to-senior career progression in Malaysia's consulting DFIR market.",
+    ],
+    status: "Verified",
+    imagePath: "/evidence/job-ad-ir-pwc.jpg",
+    linkUrl: "https://my.jobstreet.com/job/96362873",
+    linkLabel: "View JobStreet Listing",
+  },
+  {
+    id: "ev-job-bankrakyat-ir",
+    category: "Job Market",
+    title: "Job Ad: Senior Executive, Cyber Threat Management & IR",
+    subtitle: "Bank Rakyat Malaysia Berhad · Kuala Lumpur · RM 6,000 - RM 9,000 / mo",
+    details: [
+      "Financial-sector IR role leading incident containment, eradication, recovery, digital forensics, and post-incident reviews.",
+      "Requires hands-on SIEM/SOAR, EDR, IDS/IPS, malware analysis, threat actor TTPs, and digital forensics principles under regulatory compliance.",
+      "Illustrates high demand for DFIR and incident response talent within Malaysian NCII banking institutions.",
+    ],
+    status: "Verified",
+    imagePath: "/evidence/job-ad-ir-bankrakyat.jpg",
+    linkUrl: "https://my.jobstreet.com/job/96250631",
+    linkLabel: "View JobStreet Listing",
+  },
+  {
     id: "ev-overwatch-fyp",
     category: "Projects",
-    title: "Project Overwatch (SEDIC 2026) & FYP 1D-CNN",
+    title: "Project Overwatch (SEDIC 2026) -> FYP 1D-CNN Continuation",
     subtitle: "Top 10 / Grand Finalist · Team Witwicky · UPNM, IEEE & STRIDE",
     details: [
-      "Applied deep learning & ML classification to RF interference and threat detection.",
-      "Verified SEDIC 2026 certificate and exhibition booth showcase with Team Witwicky.",
-      "Directly evidences analytical and threat-classification skills transferable to DFIR.",
+      "1D-CNN pipeline on 1024×2 I/Q signals distinguishing RadioML 2018 civilian traffic from RADAR_LFM, FHSS, and JAMMING threats with Streamlit 'Vicky' waterfall/STFT GUI.",
+      "Carried directly forward into my Final Year Project under Prof. Ts. Dr. Fatma Susilawati binti Mohamad.",
+      "Verified SEDIC 2026 certificate, exhibition booth showcase, and public GitHub repository.",
     ],
     status: "Verified",
     imagePath: "/projects/overwatch-sedic.jpg",
-    linkUrl: "https://github.com/Adamjusoh",
-    linkLabel: "GitHub Profile",
+    linkUrl: "https://github.com/Adamjusoh/project-overwatch",
+    linkLabel: "GitHub Repository",
   },
   {
     id: "ev-ctf-security",
     category: "Learning",
-    title: "3108 CTF (Warisan Takhta) & Agentic AI Cybersecurity Hackathon",
-    subtitle: "Bahtera Siber · ASK Pentest · MCCO · UTAR / ANON Security",
+    title: "3108 CTF (Warisan Takhta) & PQC Secure Code Reviewer Hackathon",
+    subtitle: "Bahtera Siber · ASK Pentest · MCCO · UTAR / GDEX / ANON Security",
     details: [
-      "Participated in 3108 CTF (Warisan Takhta) hands-on cybersecurity capture-the-flag challenge.",
-      "Competed in Agentic AI Cybersecurity Hackathon 2026 (Team QUANTHOR).",
+      "3108 CTF (Warisan Takhta): Solved forensics challenge by inspecting unknown capture files in Wireshark, tracing clues & communication to capture the CTF key, sparking my DFIR direction.",
+      "Agentic AI Cybersecurity Hackathon 2026 (Team QUANTHOR): Built a FastAPI + LangGraph PQC Secure Code Reviewer with NIST FIPS 203/204/205 patches & SHA-256 hash-chained audit logs (participated with certificate; not selected as finalist).",
       "Completed CyberWise: Navigating AI & Digital Security (Kementerian Belia dan Sukan).",
     ],
     status: "Verified",
     imagePath: "/evidence/ctf-3108-bahtera.jpg",
+    linkUrl: "https://github.com/biskutkacangg/Quantum-Safe-Secure-Code-Reviewer",
+    linkLabel: "PQC Reviewer Repo",
+  },
+  {
+    id: "ev-oratrice-fullstack",
+    category: "Projects",
+    title: "Oratrice (ILMUcode 2026) & Full-Stack / Mobile Builds",
+    subtitle: "Oratrice (Contributor) · Run2You (Live) · Recall (Sem 4) · UniScout (Ongoing)",
+    details: [
+      "Oratrice (Team ANV): Contributor (UI/UX & QA) for a private EN/BM AI legal workspace featuring NRIC masking and verbatim PDF citation verification.",
+      "Run2You (Live CodeIgniter 4 app) & Recall (Sem 4 Flutter + Firebase Auth/Firestore + SM-2 flashcard app).",
+      "UniScout (Ongoing CSD34103): Flutter + PHP 8 REST API + 11-table MySQL 8.0 with IDOR-mitigating domain-prefixed IDs.",
+    ],
+    status: "Verified",
+    imagePath: "/projects/oratrice-banner.jpg",
+    linkUrl: "https://github.com/Addinul/anv",
+    linkLabel: "Oratrice GitHub",
   },
   {
     id: "ev-mod-certs",
     category: "Certifications & Frameworks",
-    title: "Ministry of Digital: CyberSAFE, Cloud & AI Safety (120 Hours)",
-    subtitle: "CyberSAFE Untuk Rakyat (40h) · Cloud Untuk Rakyat (40h) · AI Safety (40h)",
+    title: "Ministry of Digital: CyberSAFE, Cloud & AI Safety",
+    subtitle: "CyberSAFE Untuk Rakyat · Cloud Untuk Rakyat · AI Safety · Agentic AI For All",
     details: [
-      "Verified 40-hour CyberSAFE Untuk Rakyat credential covering threat identification & risk management.",
-      "Verified 40-hour Cloud Untuk Rakyat & 40-hour AI Safety credentials aligned with Section D.",
+      "Verified CyberSAFE Untuk Rakyat credential covering threat identification & risk management.",
+      "Verified Cloud Untuk Rakyat, AI Safety, and Agentic AI For All credentials aligned with Section D.",
       "Mapped alongside NIST NICE Workforce Framework & planned ISC2 CC / Security+ / BTL1 pathway.",
     ],
     status: "Verified",
@@ -726,7 +787,7 @@ export const EVIDENCE_ITEMS: EvidenceCard[] = [
     id: "ev-telco-olympiad",
     category: "Projects",
     title: "TelcoPulse AI, SmartThink Olympiad & RoboPro Maze Challenge",
-    subtitle: "AI Talent Bootcamp Top 7 · 2× 1st Runner-Up (UniSZA 2026)",
+    subtitle: "AI Talent Bootcamp Top 7 · 2x 1st Runner-Up (UniSZA 2026)",
     details: [
       "TelcoPulse AI: Represented UniSZA; Top 7 finalist at AI Talent Bootcamp 2026.",
       "SmartThink Olympiad 2026 (Team Triple T): 1st Runner-Up (Naib Johan).",
@@ -734,19 +795,6 @@ export const EVIDENCE_ITEMS: EvidenceCard[] = [
     ],
     status: "Verified",
     imagePath: "/projects/telcopulse-bootcamp.jpg",
-  },
-  {
-    id: "ev-job-ensign",
-    category: "Job Market",
-    title: "Real Job Advertisement — Security / DFIR Analyst (Malaysia)",
-    subtitle: "Ensign InfoSecurity Malaysia & Local MSSP Market Benchmarks",
-    details: [
-      "Highlights demand for network & endpoint monitoring, log analysis, incident investigation, TCP/IP fundamentals, SIEM usage, and Python scripting.",
-      "Used directly to benchmark competency gaps in Section E and plan certifications in Section F.",
-      "Optional: drop a real LinkedIn/JobStreet job posting screenshot into public/evidence/job-ad.png before submission.",
-    ],
-    status: "Placeholder Ready",
-    imageSlotHint: "Optional: drop Malaysian DFIR / Security Analyst job ad screenshot into public/evidence/job-ad.png",
   },
 ];
 
@@ -808,6 +856,7 @@ export const REFERENCES: { id: number; citation: string; url?: string }[] = [
   {
     id: 10,
     citation:
-      "Ensign InfoSecurity Malaysia. Security Analyst / Cyber Defence Job Advertisement (Add exact listing URL & access date before final submission).",
+      "JobStreet Malaysia. Active Malaysian DFIR & Incident Response Listings (S SQUAD SDN. BHD., PwC Malaysia, Bank Rakyat Malaysia Berhad).",
+    url: "https://my.jobstreet.com/job/96510733",
   },
 ];

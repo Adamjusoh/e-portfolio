@@ -12,9 +12,10 @@ import {
   FolderKanban,
   Globe,
   Home,
+  Mail,
+  MapPin,
   Menu,
   Moon,
-  Printer,
   Search,
   Shield,
   Sun,
@@ -64,8 +65,13 @@ export function TopBar() {
         setMobileMenuOpen(false);
       }
     };
+    const onOpenCv = () => setCvOpen(true);
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("open-cv-modal", onOpenCv);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("open-cv-modal", onOpenCv);
+    };
   }, []);
 
   const currentSection = useMemo(
@@ -386,7 +392,7 @@ export function TopBar() {
         )}
       </AnimatePresence>
 
-      {/* Printable Resume / CV Preview Modal */}
+      {/* Standard Malaysian CV / Resume Modal */}
       <AnimatePresence>
         {cvOpen && (
           <motion.div
@@ -394,126 +400,307 @@ export function TopBar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-[2px]"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[3px]"
             onClick={() => setCvOpen(false)}
           >
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Curriculum Vitae - Muhammad Adam Haris bin Jusoh"
               initial={{ opacity: 0, scale: 0.96, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ type: "spring", stiffness: 480, damping: 33, mass: 0.72 }}
               onClick={(e) => e.stopPropagation()}
-              className="spatial-modal max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-[14px] bg-white p-6 dark:bg-[#222222]"
+              className="spatial-modal max-h-[88vh] w-full max-w-3xl overflow-y-auto rounded-[14px] bg-white p-6 sm:p-8 dark:bg-[#222222]"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
-                <div>
-                  <h2 className="font-mono text-base font-bold text-[var(--ink)]">
-                    {PROFILE.fullName}
-                  </h2>
-                  <p className="mt-0.5 font-mono text-xs text-[var(--ink-muted)]">
-                    {PROFILE.degree} · {PROFILE.university}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">
-                    CGPA {PROFILE.cgpa} · {PROFILE.semester} · Expected Graduation:{" "}
-                    {PROFILE.expectedGraduation}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-[var(--ink-muted)]">
-                    <a href={`mailto:${PROFILE.links.email}`} className="notion-link text-[var(--ink)]">
-                      {PROFILE.links.email}
-                    </a>{" "}
-                    ·{" "}
-                    <a
-                      href={PROFILE.links.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="notion-link text-[var(--ink)]"
-                    >
-                      LinkedIn
-                    </a>{" "}
-                    ·{" "}
-                    <a
-                      href={PROFILE.links.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="notion-link text-[var(--ink)]"
-                    >
-                      GitHub
-                    </a>
-                  </p>
+              {/* Malaysian CV Header: Formal Portrait Photo + Personal Details */}
+              <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={withBasePath(PROFILE.avatarPath)}
+                    alt={PROFILE.fullName}
+                    className="aspect-[3/4] w-[86px] shrink-0 rounded-[8px] border border-[var(--border-strong)] object-cover object-[50%_20%] shadow-[0_4px_14px_-2px_rgba(20,20,18,0.16)]"
+                  />
+                  <div className="min-w-0">
+                    <h2 className="font-mono text-lg font-bold tracking-[-0.02em] text-[var(--ink)]">
+                      MUHAMMAD ADAM HARIS BIN JUSOH
+                    </h2>
+                    <p className="mt-0.5 font-mono text-xs font-semibold text-[var(--accent-blue)]">
+                      Aspiring Digital Forensics &amp; Incident Response (DFIR) Analyst
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--ink-muted)]">
+                      {PROFILE.degree}
+                    </p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-[var(--ink-muted)]">
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-3 w-3 text-[var(--ink-faint)]" />
+                        Kampus Besut, Terengganu, Malaysia
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Mail className="h-3 w-3 text-[var(--ink-faint)]" />
+                        {PROFILE.links.email}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px]">
+                      <a
+                        href={PROFILE.links.linkedin}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="notion-link text-[var(--ink)]"
+                      >
+                        LinkedIn ↗
+                      </a>
+                      <a
+                        href={PROFILE.links.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="notion-link text-[var(--ink)]"
+                      >
+                        github.com/Adamjusoh ↗
+                      </a>
+                      <span className="rounded bg-[var(--tag-blue-bg)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--tag-blue-fg)]">
+                        Open to Internship (2027/2028)
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="flex items-center gap-1 rounded border border-[var(--border)] px-2.5 py-1 font-mono text-xs text-[var(--ink)] hover:bg-[var(--bg-hover)]"
-                  >
-                    <Printer className="h-3.5 w-3.5" />
-                    Print / Save PDF
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCvOpen(false)}
-                    className="rounded p-1.5 text-[var(--ink-muted)] hover:bg-[var(--bg-hover)]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setCvOpen(false)}
+                  aria-label="Close CV"
+                  className="shrink-0 rounded-[7px] p-1.5 text-[var(--ink-muted)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--ink)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
 
-              <div className="mt-4 space-y-4 text-xs leading-relaxed text-[var(--ink)]">
-                <div>
-                  <h3 className="font-mono font-semibold text-[var(--ink)]">Career Focus</h3>
-                  <p className="mt-1 text-[var(--ink-muted)]">
-                    {PROFILE.selectedCareer} ({PROFILE.selectedCareerSub}) · Data Analytics,
-                    AI/ML &amp; Software Development. GitHub:{" "}
-                    <a
-                      href={PROFILE.links.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="notion-link text-[var(--ink)]"
-                    >
-                      {PROFILE.links.github}
-                    </a>
+              <div className="mt-5 space-y-5 text-xs leading-relaxed text-[var(--ink)]">
+                {/* 1. Personal Profile / Career Objective */}
+                <section>
+                  <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                    Personal Profile &amp; Career Objective
+                  </h3>
+                  <p className="mt-2 text-[var(--ink-muted)]">
+                    Semester 5 Computer Science (Software Development) undergraduate at Universiti
+                    Sultan Zainal Abidin (UniSZA) with a 3.89 CGPA, 4 consecutive Dean&apos;s List
+                    awards, and Anugerah Terbaik Program honours. Passionate about Digital Forensics
+                    &amp; Incident Response (DFIR), sparked by solving a Wireshark packet forensics
+                    challenge at 3108 CTF: Warisan Takhta, alongside hands-on experience in Data
+                    Analytics, AI/ML (1D-CNN RF threat classification), and full-stack software
+                    development. Seeking an industrial training or internship role in DFIR, SOC
+                    operations, or Security Analytics.
                   </p>
-                </div>
+                </section>
 
-                <div>
-                  <h3 className="font-mono font-semibold text-[var(--ink)]">Key Projects</h3>
-                  <ul className="mt-1.5 space-y-1.5 text-[var(--ink-muted)]">
-                    {PROJECTS.slice(0, 6).map((p) => (
-                      <li key={p.id}>
-                        <span className="font-medium text-[var(--ink)]">{p.shortTitle}</span>{" "}
-                        — {p.problemStatement}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                {/* 2. Education */}
+                <section>
+                  <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                    Education
+                  </h3>
+                  <div className="mt-2 space-y-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <p className="font-semibold text-[var(--ink)]">
+                        Universiti Sultan Zainal Abidin (UniSZA), Kampus Besut, Terengganu
+                      </p>
+                      <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                        Expected Graduation: July/August 2028
+                      </span>
+                    </div>
+                    <p className="text-[var(--ink-muted)]">
+                      Bachelor of Computer Science (Software Development) with Honours · Current:
+                      Semester 5 (Year 3) · <strong className="text-[var(--ink)]">CGPA: 3.89 / 4.00</strong>
+                    </p>
+                    <p className="text-[var(--ink-muted)]">
+                      Academic Honours: Anugerah Terbaik Program (Sem II 2025/2026); 4x Consecutive
+                      Dean&apos;s List Award (Sem I &amp; II 2024/2025; Sem I &amp; II 2025/2026).
+                    </p>
+                    <p className="text-[var(--ink-muted)]">
+                      Relevant Coursework: Special Topics in Computer Network Security (CSA30203),
+                      Software Development Workshop (CSD34103), Web &amp; Mobile Application
+                      Development, Database Systems, Artificial Intelligence.
+                    </p>
+                  </div>
+                </section>
 
-                <div>
-                  <h3 className="font-mono font-semibold text-[var(--ink)]">Technical Skills</h3>
-                  <div className="mt-1.5 space-y-1 text-[var(--ink-muted)]">
+                {/* 3. Technical Skills */}
+                <section>
+                  <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                    Technical Skills
+                  </h3>
+                  <div className="mt-2 space-y-1 text-[var(--ink-muted)]">
                     {SKILL_GROUPS.map((g) => (
                       <p key={g.category}>
-                        <span className="font-medium text-[var(--ink)]">{g.category}:</span>{" "}
+                        <span className="font-semibold text-[var(--ink)]">{g.category}:</span>{" "}
                         {g.items.join(", ")}
                       </p>
                     ))}
                   </div>
-                </div>
+                </section>
 
-                <div>
-                  <h3 className="font-mono font-semibold text-[var(--ink)]">
-                    Honours &amp; Competitions
+                {/* 4. Selected Projects & Technical Experience */}
+                <section>
+                  <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                    Selected Projects &amp; Technical Experience
                   </h3>
-                  <ul className="mt-1.5 space-y-1 text-[var(--ink-muted)]">
+                  <div className="mt-2.5 space-y-3">
+                    <div>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-semibold text-[var(--ink)]">
+                          Deep Learning RF Interference &amp; Threat Classification (FYP) &amp; Project Overwatch (SEDIC 2026)
+                        </p>
+                        <span className="font-mono text-[11px] text-[var(--ink-muted)]">2026 - 2027</span>
+                      </div>
+                      <p className="font-mono text-[11px] text-[var(--accent-blue)]">
+                        Lead Researcher (FYP) · ML &amp; Dashboard Developer (Team Witwicky, Top 10 / Grand Finalist)
+                      </p>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[var(--ink-muted)]">
+                        <li>
+                          Engineered a 3-block 1D-CNN (TensorFlow/Keras) over 1024×2 I/Q waveforms to classify 7 civilian (RadioML 2018) and electronic-warfare threat classes (RADAR_LFM, FHSS, JAMMING), directly continuing SEDIC into FYP.
+                        </li>
+                        <li>
+                          Built the &apos;Vicky&apos; Streamlit operator GUI featuring Waterfall plots, STFT spectrograms, and confusion-matrix / SNR evaluation.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-semibold text-[var(--ink)]">
+                          Oratrice: Private AI Legal Workspace (ILMUcode Jom Bina 2026)
+                        </p>
+                        <span className="font-mono text-[11px] text-[var(--ink-muted)]">2026</span>
+                      </div>
+                      <p className="font-mono text-[11px] text-[var(--accent-blue)]">
+                        Contributor: UI/UX &amp; QA (Team ANV · Live on Azure Malaysia West)
+                      </p>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[var(--ink-muted)]">
+                        <li>
+                          Contributed UI/UX restyle exploration, Bahasa Malaysia copy, iPhone PWA testing, and end-to-end QA across Upload, Library, Ask, and Calendar flows for a bilingual Malaysian legal workspace with NRIC masking and pinpoint PDF citations.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-semibold text-[var(--ink)]">
+                          Post-Quantum Cryptography Secure Code Reviewer (Agentic AI Cybersecurity Hackathon 2026)
+                        </p>
+                        <span className="font-mono text-[11px] text-[var(--ink-muted)]">2026</span>
+                      </div>
+                      <p className="font-mono text-[11px] text-[var(--accent-blue)]">
+                        AI &amp; Security Developer (Team QUANTHOR · UTAR, GDEX &amp; ANON Security)
+                      </p>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[var(--ink-muted)]">
+                        <li>
+                          Co-built a FastAPI + 5-node LangGraph HITL workflow scanning Python AST &amp; Java code for quantum-vulnerable primitives, proposing NIST FIPS 203/204/205 (ML-KEM / ML-DSA) patches, and logging a SHA-256 hash-chained audit trail.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <p className="font-semibold text-[var(--ink)]">
+                          Full-Stack &amp; Mobile Applications: Run2You, Recall &amp; UniScout
+                        </p>
+                        <span className="font-mono text-[11px] text-[var(--ink-muted)]">2025 - 2026</span>
+                      </div>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-4 text-[var(--ink-muted)]">
+                        <li>
+                          <strong className="text-[var(--ink)]">Run2You (Live):</strong> CodeIgniter 4 + MySQL campus errand delivery platform with 3-role RBAC (Customer, Runner, Admin), cut-off timers, and CSV financial export.
+                        </li>
+                        <li>
+                          <strong className="text-[var(--ink)]">Recall (Sem 4 Final Project):</strong> Flutter + Firebase Auth/Firestore flashcard mobile app with SM-2 spaced repetition, Markdown cards, QR deck sharing, and Admin moderation.
+                        </li>
+                        <li>
+                          <strong className="text-[var(--ink)]">UniScout (Ongoing CSD34103):</strong> Flutter (Material 3) + PHP 8 REST API + 11-table MySQL 8.0 system designed with domain-prefixed surrogate keys (ACC-, EVT-, REG-) to prevent IDOR enumeration.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 5. Honours, Awards & Competitions */}
+                <section>
+                  <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                    Honours, Awards &amp; Competitions
+                  </h3>
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-[var(--ink-muted)]">
                     {AWARDS.map((a) => (
                       <li key={a.id}>
-                        <span className="font-medium text-[var(--ink)]">{a.title}</span> —{" "}
-                        {a.issuer} ({a.highlight})
+                        <span className="font-semibold text-[var(--ink)]">{a.title}</span> ({a.year}):{" "}
+                        {a.issuer}
+                        {a.highlight ? ` [${a.highlight}]` : ""}
                       </li>
                     ))}
                   </ul>
-                </div>
+                </section>
+
+                {/* 6. Certifications & Professional Training */}
+                <section>
+                  <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                    Certifications &amp; Training (2026)
+                  </h3>
+                  <ul className="mt-2 list-disc space-y-1 pl-4 text-[var(--ink-muted)]">
+                    <li>
+                      <span className="font-semibold text-[var(--ink)]">Ministry of Digital Malaysia:</span>{" "}
+                      CyberSAFE Untuk Rakyat, Cloud Untuk Rakyat, AI Safety, Agentic AI For All.
+                    </li>
+                    <li>
+                      <span className="font-semibold text-[var(--ink)]">Google &amp; Coursera:</span>{" "}
+                      Google AI Essentials Specialization (5 courses), Google Prompting Essentials Specialization (4 courses).
+                    </li>
+                    <li>
+                      <span className="font-semibold text-[var(--ink)]">National &amp; University Training:</span>{" "}
+                      HRD Corp Become a Data Scientist (NTW 2026), CyberWise AI &amp; Digital Security (KBS), UTHM CodeVerse (AI-Powered Python &amp; Git 101), MyDIGITAL Rakyat Digital.
+                    </li>
+                  </ul>
+                </section>
+
+                {/* 7. Languages & Core Competencies */}
+                <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                      Languages
+                    </h3>
+                    <ul className="mt-2 space-y-1 text-[var(--ink-muted)]">
+                      <li>
+                        <span className="font-semibold text-[var(--ink)]">Bahasa Melayu:</span> Native / Professional
+                      </li>
+                      <li>
+                        <span className="font-semibold text-[var(--ink)]">English:</span> Fluent (Written &amp; Spoken)
+                      </li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                      Core Competencies
+                    </h3>
+                    <p className="mt-2 text-[var(--ink-muted)]">
+                      Investigative &amp; Analytical Thinking, Technical Report Writing, Cross-Functional
+                      Teamwork, Independent Learning, Attention to Detail.
+                    </p>
+                  </div>
+                </section>
+
+                {/* 8. References */}
+                <section>
+                  <h3 className="border-b border-[var(--border)] pb-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--ink)]">
+                    References
+                  </h3>
+                  <div className="mt-2 space-y-0.5 text-[var(--ink-muted)]">
+                    <p className="font-semibold text-[var(--ink)]">Dr. Nazirah Abd Hamid</p>
+                    <p>Faculty of Informatics and Computing, Universiti Sultan Zainal Abidin (UniSZA)</p>
+                    <p className="font-mono text-[11px]">
+                      Email:{" "}
+                      <a href="mailto:nazirah@unisza.edu.my" className="notion-link text-[var(--ink)]">
+                        nazirah@unisza.edu.my
+                      </a>
+                    </p>
+                  </div>
+                </section>
               </div>
             </motion.div>
           </motion.div>

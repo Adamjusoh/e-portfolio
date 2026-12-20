@@ -6,27 +6,26 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowUpRight,
   Award,
-  BookMarked,
   Check,
   CheckCircle2,
   Copy,
-  ImagePlus,
+  FileText,
   X,
   ZoomIn,
 } from "lucide-react";
 import { PortfolioShell } from "@/components/PortfolioShell";
 import { NotionCallout, NotionTag, SectionHeading } from "@/components/NotionPrimitives";
-import { EVIDENCE_ITEMS, REFERENCES, type EvidenceCard } from "@/data/portfolio";
-import { CERTIFICATES, PROFILE } from "@/data/profile";
+import { EVIDENCE_ITEMS, type EvidenceCard } from "@/data/portfolio";
+import { PROFILE } from "@/data/profile";
 import { withBasePath } from "@/lib/paths";
 
 type CategoryFilter = "All" | EvidenceCard["category"];
 
 const CATEGORIES: CategoryFilter[] = [
   "All",
+  "Job Market",
   "Academic",
   "Projects",
-  "Job Market",
   "Certifications & Frameworks",
   "Learning",
 ];
@@ -65,6 +64,10 @@ export default function EvidencePage() {
     }
   };
 
+  const openCvModal = () => {
+    window.dispatchEvent(new CustomEvent("open-cv-modal"));
+  };
+
   const filtered = useMemo(() => {
     if (filter === "All") return EVIDENCE_ITEMS;
     return EVIDENCE_ITEMS.filter((e) => e.category === filter);
@@ -73,16 +76,24 @@ export default function EvidencePage() {
   return (
     <PortfolioShell
       letter="H"
-      title="Supporting Evidence & References"
-      subtitle="Verified academic honours, competition photos, cybersecurity & AI certificates, Malaysian job market benchmarks, and cited references."
-      rubricCriterion="Supporting Evidence & References (5 marks)"
+      title="Supporting Evidence & Industry Benchmarks"
+      subtitle="Verified academic honours, real Malaysian DFIR job market advertisements, competition highlights, cybersecurity & AI credentials, and updated CV."
     >
-      <NotionCallout icon="📎" title="Verified Evidence & Full Certificate Archive">
+      <NotionCallout icon="📎" title="Verified Evidence, Job Benchmarks & Full Archive">
         <p>
-          Real certificates and competition photos from 2026 are embedded below—click any
-          image to inspect it full-size. You can also browse all{" "}
+          Verified certificates, competition photos, and real Malaysian DFIR job advertisements
+          from JobStreet Malaysia are embedded below. Click any image to inspect it full-size,
+          open my{" "}
+          <button
+            type="button"
+            onClick={openCvModal}
+            className="notion-link font-mono text-xs font-semibold text-[var(--accent-blue)]"
+          >
+            updated CV / Resume
+          </button>
+          , or browse all{" "}
           <strong className="font-semibold text-[var(--ink)]">
-            {CERTIFICATES.length} verified certificates
+            26 verified certificates &amp; awards
           </strong>{" "}
           on the{" "}
           <Link href="/awards" className="notion-link font-mono text-xs text-[var(--ink)]">
@@ -131,37 +142,33 @@ export default function EvidencePage() {
               className="spatial-motion-card flex flex-col justify-between overflow-hidden rounded-[12px] bg-[var(--bg-card)] p-2.5"
             >
               <div>
-                {item.imagePath && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightbox({
-                        title: item.title,
-                        subtitle: item.subtitle,
-                        imagePath: item.imagePath!,
-                      })
-                    }
-                    className="group relative mb-3 block h-44 w-full overflow-hidden rounded-[8px] bg-[var(--bg-visual)]"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={withBasePath(item.imagePath)}
-                      alt={item.title}
-                      className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-[6px] bg-black/60 px-2 py-0.5 font-mono text-[10px] text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
-                      <ZoomIn className="h-3 w-3" />
-                      Inspect
-                    </span>
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setLightbox({
+                      title: item.title,
+                      subtitle: item.subtitle,
+                      imagePath: item.imagePath,
+                    })
+                  }
+                  className="group relative mb-3 block h-44 w-full overflow-hidden rounded-[8px] bg-[var(--bg-visual)]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={withBasePath(item.imagePath)}
+                    alt={item.title}
+                    className="h-full w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-[6px] bg-black/60 px-2 py-0.5 font-mono text-[10px] text-white opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+                    <ZoomIn className="h-3 w-3" />
+                    Inspect
+                  </span>
+                </button>
 
                 <div className="px-2">
                   <div className="flex items-center justify-between gap-2">
                     <NotionTag tint="blue">{item.category}</NotionTag>
-                    <NotionTag tint={item.status === "Verified" ? "green" : "amber"}>
-                      {item.status}
-                    </NotionTag>
+                    <NotionTag tint="green">{item.status}</NotionTag>
                   </div>
 
                   <h3 className="mt-2.5 font-mono text-xs font-bold text-[var(--ink)]">
@@ -182,15 +189,8 @@ export default function EvidencePage() {
                 </div>
               </div>
 
-              <div className="mt-4 space-y-2.5 border-t border-[var(--border)] px-2 pb-1.5 pt-3">
-                {item.imageSlotHint && (
-                  <div className="flex items-center gap-2 rounded-[7px] border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)] px-3 py-2 font-mono text-[11px] text-[var(--ink-muted)]">
-                    <ImagePlus className="h-3.5 w-3.5 shrink-0 text-[var(--ink-faint)]" />
-                    <span>{item.imageSlotHint}</span>
-                  </div>
-                )}
-
-                {item.linkUrl && (
+              {item.linkUrl && (
+                <div className="mt-4 border-t border-[var(--border)] px-2 pb-1.5 pt-3">
                   <a
                     href={item.linkUrl}
                     target="_blank"
@@ -200,8 +200,8 @@ export default function EvidencePage() {
                     <span>{item.linkLabel ?? "Open Link"}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                )}
-              </div>
+                </div>
+              )}
             </motion.article>
           ))}
         </div>
@@ -212,26 +212,37 @@ export default function EvidencePage() {
             className="spatial-card inline-flex items-center gap-2 rounded-[8px] bg-[var(--bg-card)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--ink)]"
           >
             <Award className="h-3.5 w-3.5 text-[#cb912f]" />
-            <span>View all {CERTIFICATES.length} verified certificates →</span>
+            <span>View all 26 verified certificates &amp; awards →</span>
           </Link>
         </div>
       </section>
 
-      {/* Professional Profiles Strip */}
+      {/* Professional Profiles & Resume Strip */}
       <section className="space-y-3">
-        <SectionHeading>professional profiles</SectionHeading>
-        <div className="grid grid-cols-1 gap-3.5 font-mono text-xs sm:grid-cols-3">
+        <SectionHeading>professional profiles &amp; cv</SectionHeading>
+        <div className="grid grid-cols-1 gap-3.5 font-mono text-xs sm:grid-cols-2 lg:grid-cols-4">
+          <button
+            type="button"
+            onClick={openCvModal}
+            className="spatial-card flex items-center justify-between rounded-[10px] bg-[var(--bg-card)] px-4 py-3.5 text-left"
+          >
+            <div className="min-w-0">
+              <p className="font-bold text-[var(--accent-blue)]">Curriculum Vitae</p>
+              <p className="truncate text-[11px] text-[var(--ink-muted)]">View Malaysian CV</p>
+            </div>
+            <FileText className="h-4 w-4 shrink-0 text-[var(--accent-blue)]" />
+          </button>
           <a
             href={PROFILE.links.github}
             target="_blank"
             rel="noreferrer"
             className="spatial-card flex items-center justify-between rounded-[10px] bg-[var(--bg-card)] px-4 py-3.5"
           >
-            <div>
+            <div className="min-w-0">
               <p className="font-bold text-[var(--ink)]">GitHub</p>
-              <p className="text-[11px] text-[var(--ink-muted)]">github.com/Adamjusoh</p>
+              <p className="truncate text-[11px] text-[var(--ink-muted)]">github.com/Adamjusoh</p>
             </div>
-            <ArrowUpRight className="h-4 w-4 text-[var(--ink-faint)]" />
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink-faint)]" />
           </a>
           <a
             href={PROFILE.links.linkedin}
@@ -242,7 +253,7 @@ export default function EvidencePage() {
             <div className="min-w-0">
               <p className="font-bold text-[var(--ink)]">LinkedIn</p>
               <p className="truncate text-[11px] text-[var(--ink-muted)]">
-                linkedin.com/in/adam-haris-3b8829228
+                adam-haris-3b8829228
               </p>
             </div>
             <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink-faint)]" />
@@ -268,37 +279,6 @@ export default function EvidencePage() {
             </span>
           </button>
         </div>
-      </section>
-
-      {/* Cited References */}
-      <section className="space-y-3">
-        <div className="flex items-center gap-2">
-          <BookMarked className="h-4 w-4 text-[var(--accent-blue)]" />
-          <SectionHeading>references</SectionHeading>
-        </div>
-        <ol className="spatial-float space-y-2 rounded-[10px] bg-[var(--bg-card)] p-4 text-xs leading-relaxed text-[var(--ink-muted)]">
-          {REFERENCES.map((ref) => (
-            <li key={ref.id} className="flex items-start gap-2.5">
-              <span className="font-mono font-semibold text-[var(--ink-faint)]">
-                [{ref.id}]
-              </span>
-              <div className="min-w-0 flex-1">
-                <span>{ref.citation}</span>
-                {ref.url && (
-                  <a
-                    href={ref.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="ml-1.5 inline-flex items-center gap-0.5 font-mono text-[11px] text-[var(--accent-blue)] hover:underline"
-                  >
-                    Source
-                    <ArrowUpRight className="h-3 w-3" />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
       </section>
 
       {/* Spatial Lightbox Modal */}

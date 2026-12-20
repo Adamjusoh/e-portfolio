@@ -271,7 +271,7 @@ export function HomeDashboard() {
             </ul>
           </section>
 
-          {/* Explore — meaningful icons with subtle interactive nudge on hover */}
+          {/* Explore: meaningful icons with subtle interactive nudge on hover */}
           <section className="space-y-2.5">
             <SectionHeading>explore</SectionHeading>
             <ul className="space-y-1">
@@ -526,7 +526,7 @@ export function HomeDashboard() {
             </div>
           </section>
 
-          {/* Let's Connect — Social accounts & contact only */}
+          {/* Let's Connect: Social accounts & contact only */}
           <section className="space-y-3">
             <SectionHeading>contact</SectionHeading>
             <ul className="space-y-1.5 font-mono text-[13px]">
@@ -602,7 +602,7 @@ export function HomeDashboard() {
             </ul>
           </section>
 
-          {/* Core Stack — compact floating summary filling bottom-right cleanly */}
+          {/* Core Stack: compact floating summary filling bottom-right cleanly */}
           <section className="space-y-3">
             <SectionHeading>core stack</SectionHeading>
             <div className="spatial-float space-y-2.5 rounded-[10px] bg-[var(--bg-card)] p-3.5 font-mono text-xs">

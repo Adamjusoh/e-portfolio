@@ -33,12 +33,12 @@ export default function ReflectionPage() {
       <NotionCallout icon={PROFILE.quoteEmoji} title="Personal Commitment Statement">
         <p className="font-medium text-[var(--ink)]">
           My goal is to grow into an investigator who combines software engineering, data
-          analytics, and machine learning with rigorous digital forensics—turning complex
+          analytics, and machine learning with rigorous digital forensics, turning complex
           network and system evidence into clear, trustworthy conclusions that help
           organisations respond decisively to cyber threats.
         </p>
         <p className="mt-2 font-mono text-xs italic text-[var(--ink-faint)]">
-          &ldquo;{PROFILE.quote}&rdquo; — {PROFILE.fullName}
+          &ldquo;{PROFILE.quote}&rdquo; ({PROFILE.fullName})
         </p>
       </NotionCallout>
     </PortfolioShell>

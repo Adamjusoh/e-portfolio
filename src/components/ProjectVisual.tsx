@@ -148,29 +148,6 @@ export function ProjectVisual({
           </text>
         </svg>
       )}
-
-      {project.visualType === "retail" && (
-        <svg viewBox="0 0 240 80" className="relative z-10 h-20 w-full max-w-[230px]">
-          {[
-            { x: 38, h: 24 },
-            { x: 68, h: 38 },
-            { x: 98, h: 30 },
-            { x: 128, h: 48 },
-            { x: 158, h: 42 },
-            { x: 188, h: 54 },
-          ].map((b, i) => (
-            <rect
-              key={i}
-              x={b.x}
-              y={66 - b.h}
-              width="18"
-              height={b.h}
-              rx="2"
-              fill={i === 5 ? "var(--accent-blue)" : "var(--border-strong)"}
-            />
-          ))}
-        </svg>
-      )}
     </div>
   );
 }
