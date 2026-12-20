@@ -692,7 +692,7 @@ export function TopBar() {
                   </h3>
                   <div className="mt-2 space-y-0.5 text-[var(--ink-muted)]">
                     <p className="font-semibold text-[var(--ink)]">Dr. Nazirah Abd Hamid</p>
-                    <p>Faculty of Informatics and Computing, Universiti Sultan Zainal Abidin (UniSZA)</p>
+                    <p>Senior Lecturer, UniSZA</p>
                     <p className="font-mono text-[11px]">
                       Email:{" "}
                       <a href="mailto:nazirah@unisza.edu.my" className="notion-link text-[var(--ink)]">
